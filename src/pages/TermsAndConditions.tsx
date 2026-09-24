@@ -1,579 +1,1074 @@
 import { Link } from 'react-router-dom';
+import type { ReactNode, ReactElement } from 'react';
 import {
-  FileText, Mail, Phone, MapPin, ChevronRight, Clock, Globe, User, BookOpen, CreditCard,
-  Shield, Scale, AlertTriangle, Ban, Gavel, RefreshCw, Monitor, Award, Users,
+  FileText,
+  Mail,
+  Phone,
+  MapPin,
+  ChevronRight,
+  Clock,
+  Globe,
+  User,
+  Briefcase,
+  CreditCard,
+  Shield,
+  Scale,
+  AlertTriangle,
+  Ban,
+  Gavel,
+  RefreshCw,
+  Award,
+  Users,
+  Handshake,
+  Wallet,
+  CheckCircle,
 } from 'lucide-react';
 
 const BUSINESS = {
-  name: '[Your Academy Name]',
-  email: 'support@[your-academy-domain].com',
-  phone: '[+XX XXX XXX XXXX]',
-  address: '[Street Address], [City], [State/Region], [Postal Code], [Country]',
-  website: '[your-academy-domain].com',
-  effectiveDate: '[Month Day, Year]',
-  lastUpdated: '[Month Day, Year]',
-  governingCountry: '[Country / State / Region]',
-  governingCourts: '[Courts of XYZ]',
+  name: 'Shantanu Bhora',
+  email: 'newstack8810@gmail.com',
+  phone: '8810524651',
+  address:
+    'A-309, 2nd Floor, Landmark Vijay Vihar Petrol Pump & Mount Abu Junior School, Sector-4, Rohini, Delhi-85, India',
+  website: 'shantanubhora.in',
+  lastUpdated: 'September 25, 2026',
+  country: 'India',
 };
 
-const toc = [
-  { id: 'website-usage', label: 'Website Usage', icon: Globe },
-  { id: 'student-account', label: 'Student Account', icon: User },
-  { id: 'course-enrollment', label: 'Course Enrollment', icon: BookOpen },
-  { id: 'course-fees', label: 'Course Fees', icon: CreditCard },
-  { id: 'payment-terms', label: 'Payment Terms', icon: CreditCard },
-  { id: 'course-access', label: 'Course Access', icon: Monitor },
-  { id: 'cancellation-refund', label: 'Cancellation & Refund', icon: RefreshCw },
-  { id: 'ip', label: 'Intellectual Property', icon: Award },
-  { id: 'prohibited', label: 'Prohibited Activities', icon: Ban },
-  { id: 'suspension', label: 'Account Suspension / Termination', icon: Shield },
-  { id: 'liability', label: 'Limitation of Liability', icon: Scale },
-  { id: 'changes', label: 'Changes to Courses / Services', icon: RefreshCw },
-  { id: 'contact', label: 'Contact Information', icon: Mail },
-  { id: 'governing', label: 'Governing Law & Jurisdiction', icon: Gavel },
+const sections = [
+  {
+    id: 'website-usage',
+    title: 'Website Usage',
+    icon: Globe,
+  },
+  {
+    id: 'web-development-services',
+    title: 'Web Development Services',
+    icon: Briefcase,
+  },
+  {
+    id: 'client-engagement',
+    title: 'Client Engagement',
+    icon: Handshake,
+  },
+  {
+    id: 'pricing',
+    title: 'Pricing & Quotations',
+    icon: CreditCard,
+  },
+  {
+    id: 'payments',
+    title: 'Payment Terms',
+    icon: Wallet,
+  },
+  {
+    id: 'project-scope',
+    title: 'Project Scope & Deliverables',
+    icon: CheckCircle,
+  },
+  {
+    id: 'client-responsibilities',
+    title: 'Client Responsibilities',
+    icon: User,
+  },
+  {
+    id: 'revisions',
+    title: 'Revisions & Change Requests',
+    icon: RefreshCw,
+  },
+  {
+    id: 'intellectual-property',
+    title: 'Intellectual Property',
+    icon: Shield,
+  },
+  {
+    id: 'referral-program',
+    title: 'Referral Program',
+    icon: Users,
+  },
+  {
+    id: 'referral-commission',
+    title: 'Referral Commission & Payouts',
+    icon: Award,
+  },
+  {
+    id: 'prohibited',
+    title: 'Prohibited Activities',
+    icon: Ban,
+  },
+  {
+    id: 'cancellation',
+    title: 'Cancellation & Refunds',
+    icon: RefreshCw,
+  },
+  {
+    id: 'termination',
+    title: 'Suspension & Termination',
+    icon: AlertTriangle,
+  },
+  {
+    id: 'liability',
+    title: 'Limitation of Liability',
+    icon: Scale,
+  },
+  {
+    id: 'changes',
+    title: 'Changes to Services & Referral Program',
+    icon: FileText,
+  },
+  {
+    id: 'contact',
+    title: 'Contact Information',
+    icon: Mail,
+  },
+  {
+    id: 'governing-law',
+    title: 'Governing Law & Jurisdiction',
+    icon: Gavel,
+  },
 ];
+
+function SectionHeader({
+  icon: Icon,
+  title,
+}: {
+  icon: React.ElementType;
+  title: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 mb-5">
+      <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+        <Icon className="w-5 h-5 text-purple-400" />
+      </div>
+
+      <h2 className="text-xl md:text-2xl font-bold text-white">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function ContentBox({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+      {Array.isArray(children)
+        ? children.map((child, index) => {
+            if (
+              child &&
+              typeof child === 'object' &&
+              'type' in child &&
+              (child as ReactElement).type === 'ul'
+            ) {
+              return (
+                <div
+                  key={index}
+                  className="list-disc pl-6 space-y-2 text-gray-400"
+                >
+                  {(child as ReactElement<{ children?: ReactNode }>).props
+                    .children}
+                </div>
+              );
+            }
+
+            return <div key={index}>{child}</div>;
+          })
+        : children}
+    </div>
+  );
+}
 
 export default function TermsAndConditions() {
   return (
-    <div className="min-h-screen bg-black pt-24">
-      {/* Hero */}
-      <section className="py-16 md:py-20 spider-web-bg">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-              <FileText className="w-6 h-6 text-red-500" />
-            </div>
-            <p className="text-red-500 font-semibold text-sm uppercase tracking-[0.2em]">
-              Legal
-            </p>
+    <div className="min-h-screen bg-gray-950 text-white">
+      {/* Header */}
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-gray-950 to-blue-900/10" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
+            <Link
+              to="/"
+              className="hover:text-white transition-colors"
+            >
+              Home
+            </Link>
+
+            <ChevronRight className="w-4 h-4" />
+
+            <span className="text-gray-200">
+              Terms & Conditions
+            </span>
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-5">
-            Terms &amp; <span className="text-red-500 text-glow-red">Conditions</span>
-          </h1>
-          <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-3xl">
-            These Terms and Conditions ("Terms") constitute a legally binding agreement between you
-            ("you", "your", the "Student" or "User") and <strong className="text-white">{BUSINESS.name}</strong>
-            ("we", "us", "our", the "Academy"). They govern your access to and use of our website,
-            online courses, learning platform, and related services (collectively, the "Services").
-          </p>
-          <div className="mt-8 bg-red-900/10 border border-red-600/30 rounded-2xl p-5">
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-              <p className="text-gray-300 text-sm leading-relaxed">
-                By registering an account, enrolling in a course, or using any part of our Services,
-                you confirm that you have read, understood, and agree to be bound by these Terms in
-                full. If you do not agree to any part of these Terms, you must not use our Services.
+
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-sm mb-6">
+              <FileText className="w-4 h-4" />
+              Legal Information
+            </div>
+
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+              Terms & Conditions
+            </h1>
+
+            <p className="mt-6 text-lg md:text-xl text-gray-400 leading-relaxed">
+              These Terms & Conditions govern your use of{' '}
+              <span className="text-white font-medium">
+                {BUSINESS.website}
+              </span>{' '}
+              and the web development services and referral program provided
+              by <span className="text-white font-medium">{BUSINESS.name}</span>.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 mt-8 text-sm text-gray-400">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                Last Updated: {BUSINESS.lastUpdated}
+              </div>
+
+              <div className="hidden sm:block w-1 h-1 rounded-full bg-gray-600" />
+
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
+                {BUSINESS.country}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="grid lg:grid-cols-[280px_1fr] gap-10">
+          {/* Table of Contents */}
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="card-gradient rounded-2xl p-5 border border-white/5">
+              <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+                Contents
+              </h3>
+
+              <nav className="space-y-1">
+                {sections.map((section) => (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                  >
+                    <section.icon className="w-4 h-4 shrink-0" />
+
+                    <span>{section.title}</span>
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </aside>
+
+          {/* Content */}
+          <div className="space-y-8">
+            {/* Introduction */}
+            <div className="card-gradient rounded-2xl p-6 md:p-8 border border-purple-500/10">
+              <p className="text-gray-300 leading-relaxed">
+                Welcome to{' '}
+                <span className="text-white font-semibold">
+                  {BUSINESS.website}
+                </span>
+                . These Terms & Conditions constitute a legally binding
+                agreement between you and{' '}
+                <span className="text-white font-semibold">
+                  {BUSINESS.name}
+                </span>
+                . By accessing this website, requesting our services,
+                purchasing services, or participating in our referral program,
+                you agree to comply with these Terms & Conditions.
+              </p>
+
+              <p className="text-gray-400 leading-relaxed mt-4">
+                If you do not agree with any part of these terms, please do
+                not use our website or services.
               </p>
             </div>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-500">
-            <span className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
-              Effective: {BUSINESS.effectiveDate}
-            </span>
-            <span className="flex items-center gap-2">
-              <RefreshCw className="w-4 h-4" />
-              Last updated: {BUSINESS.lastUpdated}
-            </span>
-          </div>
-        </div>
-      </section>
 
-      {/* Content + TOC */}
-      <section className="py-16 md:py-20 bg-black">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 lg:gap-14 items-start">
-            {/* Sidebar TOC */}
-            <aside className="lg:sticky lg:top-28">
-              <div className="card-gradient rounded-2xl p-5">
-                <h4 className="font-display text-white text-sm uppercase tracking-wider mb-4">
-                  Table of Contents
-                </h4>
-                <ul className="space-y-1">
-                  {toc.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <li key={item.id}>
-                        <a
-                          href={`#${item.id}`}
-                          className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-red-600/10 transition-colors"
-                        >
-                          <Icon className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                          <span>{item.label}</span>
-                          <ChevronRight className="w-3 h-3 ml-auto opacity-50" />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </aside>
+            {/* 1 */}
+            <section id="website-usage">
+              <SectionHeader
+                icon={Globe}
+                title="1. Website Usage"
+              />
 
-            {/* Main content */}
-            <div className="space-y-12">
-              {/* 1 */}
-              <section id="website-usage" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Globe className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">1. Website Usage</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    Our website and platform are provided for your personal, non-commercial, educational
-                    use, subject to these Terms. You agree to use our Services only for lawful purposes
-                    and in a manner that does not infringe the rights of, or restrict or inhibit the use
-                    of, our Services by any third party.
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>You must be at least 18 years old, or have the consent of a parent or legal guardian, to create an account and purchase courses.</li>
-                    <li>We may, at our sole discretion, update, modify, or discontinue any part of our website or Services at any time without prior notice.</li>
-                    <li>Access to our Services may occasionally be restricted to allow for repairs, maintenance, or the introduction of new features.</li>
-                    <li>You are responsible for ensuring that all persons who access our Services through your internet connection are aware of these Terms and comply with them.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 2 */}
-              <section id="student-account" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <User className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">2. Student Account</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    To enroll in a paid course and access certain features of our platform, you must
-                    create a student account. When creating an account, you agree to the following:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Provide accurate, current, and complete information during registration.</li>
-                    <li>Promptly update your account information to keep it accurate and current.</li>
-                    <li>Maintain the security and confidentiality of your login credentials (email and password).</li>
-                    <li>Accept responsibility for all activities that occur under your account, whether authorized by you or not.</li>
-                    <li>Notify us immediately of any unauthorized use of your account or any other breach of security.</li>
-                    <li>You may not transfer, assign, or share your account credentials or account access with any third party.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 3 */}
-              <section id="course-enrollment" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">3. Course Enrollment</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    When you enroll in a course on our platform, the following enrollment terms apply
-                    in addition to the payment and refund terms described below and in our separate
-                    Refund &amp; Cancellation Policy:
-                  </p>
-                  <div className="space-y-3">
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5 text-sm">Enrollment Confirmation</h5>
-                      <p className="text-gray-400 text-sm">
-                        Your enrollment in a course is confirmed only after we receive successful payment
-                        (or an approved payment arrangement) and you receive an enrollment confirmation
-                        from us. Pending or failed payment attempts do not constitute enrollment.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5 text-sm">Personal, Non-Transferable</h5>
-                      <p className="text-gray-400 text-sm">
-                        Course enrollment is personal to the enrolled student. Unless explicitly stated
-                        otherwise on the course page or in a written agreement, enrollment is not
-                        transferable, shareable, or resellable. Sharing your access credentials is a
-                        violation of these Terms.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5 text-sm">Batch &amp; Schedule Changes</h5>
-                      <p className="text-gray-400 text-sm">
-                        For live, cohort-based, or scheduled courses, we reserve the right to reschedule
-                        classes, change instructors, or adjust the batch timing in the event of
-                        unforeseen circumstances. Reasonable efforts will be made to notify enrolled
-                        students in advance.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5 text-sm">Certificates</h5>
-                      <p className="text-gray-400 text-sm">
-                        Certificates of completion (if offered for a course) will be issued only after
-                        you have completed all mandatory course requirements, including lessons,
-                        assignments, quizzes, or projects as specified for that course.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* 4 */}
-              <section id="course-fees" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <CreditCard className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">4. Course Fees</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    All fees displayed on our website, course pages, and checkout process are listed
-                    in the currency specified on the relevant page and are subject to the following:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Published fees may be changed at any time without prior notice, but changes do not affect enrollments already completed and confirmed.</li>
-                    <li>Unless explicitly stated otherwise, fees do <strong className="text-white">not</strong> include taxes, duties, or payment-processing charges that may be levied by your bank, card issuer, or government. You are responsible for any such additional charges.</li>
-                    <li>Promotional discount codes and offers are subject to their stated terms, expiry dates, and eligibility conditions. Discount codes cannot be combined unless explicitly stated.</li>
-                    <li>If a pricing or listing error is discovered — even after an order has been placed — we reserve the right to correct the error and either (a) confirm the order at the correct price or (b) cancel the order and refund any amount already paid.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 5 */}
-              <section id="payment-terms" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <CreditCard className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">5. Payment Terms</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    All payments for courses and paid services are processed through our authorized
-                    payment service provider(s). The following payment terms apply:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Payment is due in full at the time of enrollment, unless a different payment plan or installment arrangement is expressly offered and agreed in writing.</li>
-                    <li>You confirm that the payment method you use (card, wallet, bank transfer, or other) belongs to you, or that you are duly authorized by the owner to use it.</li>
-                    <li>We are not liable for any fees, charges, or foreign-exchange losses applied by your card issuer, bank, or payment network during or after the transaction.</li>
-                    <li>If a payment is flagged as high-risk, requires additional verification, or is declined by your issuer, enrollment may be delayed or declined until the payment is successfully completed.</li>
-                    <li>If you initiate a chargeback or payment dispute without first attempting to resolve the issue with our support team, we may suspend your course access pending resolution.</li>
-                  </ul>
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      For all payment-related concerns — including debited-but-failed transactions,
-                      duplicate payments, refunds, or charge disputes — please first contact our
-                      support team before raising a dispute with your bank or payment provider.
-                      Our support contact details are listed in the Contact section below and in our
-                      separate <Link to="/refund-cancellation" className="text-red-500 hover:text-red-400 underline">Refund &amp; Cancellation Policy</Link>.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              {/* 6 */}
-              <section id="course-access" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Monitor className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">6. Course Access</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    Upon confirmed enrollment and successful payment, you will be granted access to
-                    the enrolled course content as described on the course page at the time of purchase:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li><strong className="text-white">Self-paced / on-demand courses:</strong> Access duration is stated on the course page. "Lifetime access", where offered, means access for the lifetime that the course is hosted and supported on our platform — or for a minimum period of [X] months / years from the date of purchase, whichever is longer.</li>
-                    <li><strong className="text-white">Live / cohort-based courses:</strong> Access to live sessions is limited to the scheduled dates of the enrolled batch. Recordings (if provided) will be made available to enrolled students for the duration stated on the course page.</li>
-                    <li>We do not guarantee uninterrupted or error-free access. Scheduled maintenance, temporary outages, or third-party service interruptions may occur.</li>
-                    <li>Course content — including lessons, projects, curriculum, and instructors — may be updated, improved, or changed over time without additional charge to already-enrolled students where reasonably possible.</li>
-                    <li>If a course is permanently withdrawn before the promised access period ends, we will, at our discretion, either (a) provide equivalent alternative content or (b) offer a pro-rata refund as described in our Refund &amp; Cancellation Policy.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 7 */}
-              <section id="cancellation-refund" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">7. Cancellation &amp; Refund</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    Cancellations, refund eligibility, non-refundable situations, processing of
-                    failed or duplicate payments, and refund timelines are described in our separate
-                    and standalone <Link to="/refund-cancellation" className="text-red-500 hover:text-red-400 underline font-medium">Refund &amp; Cancellation Policy</Link>.
-                    That policy is incorporated into these Terms by this reference. You should read it
-                    carefully before enrolling in or purchasing any course.
-                  </p>
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <h5 className="text-white font-semibold mb-2 text-sm">Quick Summary (not a substitute)</h5>
-                    <ul className="list-disc pl-5 space-y-1.5 text-gray-400 text-sm">
-                      <li>Refunds are not automatic and are subject to the eligibility criteria and timelines stated in the Refund &amp; Cancellation Policy.</li>
-                      <li>Whether a refund is approved or declined is determined by the Academy in accordance with that policy.</li>
-                      <li>Refunds are credited back only to the original payment method used, unless the Academy explicitly agrees otherwise in writing.</li>
-                      <li>All refund requests must be submitted through the support channels specified in the Refund &amp; Cancellation Policy and must include the required transaction details.</li>
-                    </ul>
-                  </div>
-                </div>
-              </section>
-
-              {/* 8 */}
-              <section id="ip" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Award className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">8. Intellectual Property</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    All intellectual property rights in and to our website, platform, course materials,
-                    and Services — including videos, lectures, slides, notes, assignments, projects,
-                    quizzes, source-code examples, design files, logos, trademarks, and other content
-                    produced by or for the Academy — are owned by or licensed to <strong className="text-white">{BUSINESS.name}</strong>
-                    and are protected by applicable copyright, trademark, and other intellectual-property laws.
-                  </p>
-                  <h5 className="text-white font-semibold mt-3 mb-2">What you are permitted to do:</h5>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Access, view, and study the course materials for your own personal, non-commercial learning purposes.</li>
-                    <li>Download personal copies of materials where a download feature is explicitly provided, solely for your own offline study.</li>
-                    <li>Create and share your own work product that you build while learning from the course (e.g., your own portfolio projects, code you write as part of assignments), provided you do not reproduce or substantially copy the course's teaching materials themselves.</li>
-                  </ul>
-                  <h5 className="text-white font-semibold mt-4 mb-2">What you are NOT permitted to do:</h5>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Reproduce, copy, distribute, re-upload, publicly display, publicly perform, or stream any course material without prior written consent.</li>
-                    <li>Record, screenshot (for sharing), mirror, or re-host course videos or lectures on any other platform, website, drive, or network.</li>
-                    <li>Use course logos, trademarks, branding, or the Academy's name in a way that suggests endorsement or affiliation without written consent.</li>
-                    <li>Create derivative works, compilations, or competing training courses that are substantially based on our course materials or structure.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 9 */}
-              <section id="prohibited" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Ban className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">9. Prohibited Activities</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>You agree that you will not, and will not assist or permit any third party to:</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      'Reverse engineer, decompile, disassemble, or attempt to derive the source code of our platform or its software components.',
-                      'Use any automated tool, bot, scraper, crawler, or script to access, copy, or extract content from our platform without our written permission.',
-                      'Circumvent, disable, or interfere with security, authentication, or access-control features of the platform.',
-                      'Upload or transmit malware, viruses, spyware, ransomware, or any malicious code or harmful material.',
-                      'Engage in fraudulent activity, including fake accounts, impersonation, referral abuse, or payment fraud.',
-                      'Harass, abuse, threaten, or discriminate against instructors, other students, or staff, whether in comments, forums, messages, or elsewhere.',
-                      'Post, share, or submit content that is illegal, defamatory, obscene, hateful, discriminatory, infringing, or otherwise objectionable.',
-                      'Use the platform to send unsolicited messages, spam, advertisements, or commercial solicitations to instructors or other students.',
-                    ].map((item) => (
-                      <div key={item} className="flex items-start gap-2 bg-black/40 rounded-xl p-3 border border-red-600/10">
-                        <Ban className="w-3.5 h-3.5 text-red-500 mt-1 shrink-0" />
-                        <span className="text-gray-400 text-sm">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              {/* 10 */}
-              <section id="suspension" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">10. Account Suspension &amp; Termination</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    We reserve the right, in our sole discretion and without refund unless a refund
-                    is separately required by applicable law, to:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li><strong className="text-white">Suspend</strong> your account or restrict specific features, temporarily or permanently, if we reasonably suspect a breach of these Terms, fraud, abuse, or illegal activity.</li>
-                    <li><strong className="text-white">Terminate</strong> your account entirely for repeated or serious breaches of these Terms.</li>
-                    <li><strong className="text-white">Remove</strong> any content, comment, forum post, or submitted material that we believe violates these Terms or is otherwise harmful.</li>
-                  </ul>
-                  <p className="text-gray-400 text-sm">
-                    Where practicable, we will attempt to provide prior notice and an opportunity to
-                    remedy the issue before taking permanent action, except where immediate action
-                    is reasonably necessary to protect the Academy, its users, or third parties.
-                  </p>
-                  <p className="text-gray-400 text-sm">
-                    You may also terminate your own account at any time by contacting support.
-                    Account termination does not relieve you of any obligations accrued before
-                    termination or entitle you to a refund except as expressly provided in our
-                    Refund &amp; Cancellation Policy.
-                  </p>
-                </div>
-              </section>
-
-              {/* 11 */}
-              <section id="liability" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Scale className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">11. Limitation of Liability</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
-                    <p className="text-yellow-400 text-sm font-semibold mb-2">
-                      Read this section carefully — it limits the Academy's legal liability.
-                    </p>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Our Services are provided on an "as is" and "as available" basis, without
-                      warranties of any kind, either express or implied, including but not limited
-                      to implied warranties of merchantability, fitness for a particular purpose,
-                      or non-infringement. We do not warrant that our Services will be uninterrupted,
-                      error-free, secure, or free from viruses or other harmful components.
-                    </p>
-                  </div>
-                  <p>To the maximum extent permitted by applicable law:</p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>In no event shall <strong className="text-white">{BUSINESS.name}</strong>, its instructors, directors, employees, or partners be liable for any indirect, incidental, special, consequential, or punitive damages — including but not limited to loss of profits, revenue, data, business opportunity, or reputation — arising out of or in connection with your use of (or inability to use) our Services.</li>
-                    <li>Our <strong className="text-white">total aggregate liability</strong> for any direct claim arising out of or related to these Terms, a specific course, or our Services, shall not exceed the total fees actually paid by you to us for the specific course or service that is the subject of the claim, or [X local currency units], whichever is lower, during the [12]-month period immediately preceding the claim.</li>
-                    <li>Nothing in these Terms excludes or limits any liability that cannot be excluded or limited under applicable law, including liability for death or personal injury caused by our negligence, or for our fraud or fraudulent misrepresentation.</li>
-                  </ul>
-                </div>
-              </section>
-
-              {/* 12 */}
-              <section id="changes" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">12. Changes to Courses &amp; Services</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    We constantly improve and refine our offering. Therefore, we may — at our
-                    reasonable discretion and without incurring liability to you — do any of the
-                    following:
-                  </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Update, revise, add to, or remove lessons, modules, projects, or content from an existing course.</li>
-                    <li>Change the instructor for a course, including for already-enrolled batches, provided the change does not materially reduce the course scope.</li>
-                    <li>Discontinue or retire a course or a specific course version at any time (subject to the access-duration commitments in Section 6 above).</li>
-                    <li>Add, modify, or remove features of the platform or Services, including features provided at no extra charge.</li>
-                    <li>Introduce new pricing, fees, or charges for existing or new features or services.</li>
-                  </ul>
-                  <p className="text-gray-400 text-sm">
-                    Where any such change has a materially negative impact on a course you have already
-                    enrolled in and paid for, we will offer a reasonable remedy — which may include
-                    supplemental content, an alternative course, or a pro-rata refund as determined by
-                    us in good faith and in accordance with our Refund &amp; Cancellation Policy.
-                  </p>
-                </div>
-              </section>
-
-              {/* 13 */}
-              <section id="contact" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">13. Contact Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8">
-                  <p className="text-gray-400 mb-6 leading-relaxed">
-                    If you have any questions about these Terms, need help with a course, or would
-                    like to contact our support team for any reason, please reach us through any of
-                    the following channels:
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Mail className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Email Support</h5>
-                      <p className="text-gray-400 text-sm break-all">{BUSINESS.email}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Phone className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Phone</h5>
-                      <p className="text-gray-400 text-sm">{BUSINESS.phone}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Users className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Support Hours</h5>
-                      <p className="text-gray-400 text-sm">Mon - Fri (excluding public holidays)<br />[XX:XX AM - XX:XX PM] [Timezone]</p>
-                    </div>
-                  </div>
-                  <div className="mt-6 bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <h5 className="text-white font-semibold mb-2">Registered Address</h5>
-                    <p className="text-gray-400 text-sm">
-                      <strong className="text-white">{BUSINESS.name}</strong><br />
-                      {BUSINESS.address}<br />
-                      Website: <span className="text-red-400">{BUSINESS.website}</span>
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              {/* 14 */}
-              <section id="governing" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Gavel className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">14. Governing Law &amp; Jurisdiction</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>
-                    These Terms, their subject matter, their formation, and any dispute or claim
-                    (including non-contractual disputes or claims) arising out of or in connection
-                    with them, shall be governed by and construed in accordance with the laws of
-                    <strong className="text-white"> {BUSINESS.governingCountry}</strong>.
-                  </p>
-                  <p>
-                    Any legal suit, action, or proceeding arising out of, or related to, these Terms
-                    or the Services shall be instituted exclusively in the competent courts of
-                    <strong className="text-white"> {BUSINESS.governingCourts}</strong>. Each party
-                    irrevocably submits to the personal and exclusive jurisdiction of such courts for
-                    the purposes of any such suit, action, or proceeding.
-                  </p>
-                  <p className="text-gray-400 text-sm">
-                    If any provision of these Terms is held to be unenforceable or invalid, that
-                    provision will be limited or eliminated to the minimum extent necessary so that
-                    the remaining provisions of these Terms remain in full force and effect.
-                  </p>
-                  <p className="text-gray-400 text-sm">
-                    No failure or delay by the Academy in exercising any right, power, or remedy
-                    under these Terms shall operate as a waiver thereof.
-                  </p>
-                </div>
-              </section>
-
-              {/* Footer CTA */}
-              <div className="card-gradient rounded-2xl p-6 md:p-8 text-center">
-                <p className="text-gray-400 text-sm mb-4">
-                  Still have questions about these Terms, a course, or a recent payment?
-                  Reach out to our support team.
+              <ContentBox>
+                <p>
+                  You may use this website for lawful purposes only. You agree
+                  not to use the website in any manner that may damage,
+                  disable, overburden, or impair the website or interfere with
+                  another user's access.
                 </p>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Link
-                    to="/contact"
-                    className="btn-primary px-6 py-3 rounded-lg inline-flex items-center gap-2"
-                  >
-                    <Mail className="w-4 h-4" />
-                    Contact Support
-                  </Link>
+
+                <p>
+                  You must not attempt to gain unauthorized access to any
+                  account, server, database, or other systems connected to this
+                  website.
+                </p>
+
+                <ul>
+                  <li>
+                    Do not use the website for fraudulent or unlawful
+                    activities.
+                  </li>
+                  <li>
+                    Do not upload malicious code, viruses, or harmful
+                    software.
+                  </li>
+                  <li>
+                    Do not attempt to compromise website security.
+                  </li>
+                  <li>
+                    Do not copy or misuse website content without permission.
+                  </li>
+                </ul>
+              </ContentBox>
+            </section>
+
+            {/* 2 */}
+            <section id="web-development-services">
+              <SectionHeader
+                icon={Briefcase}
+                title="2. Web Development Services"
+              />
+
+              <ContentBox>
+                <p>
+                  {BUSINESS.name} provides web development and related digital
+                  services. Services may include, but are not limited to:
+                </p>
+
+                <ul>
+                  <li>Website design and development</li>
+                  <li>Business websites</li>
+                  <li>Landing pages</li>
+                  <li>E-commerce websites</li>
+                  <li>Web applications</li>
+                  <li>Frontend and backend development</li>
+                  <li>Website maintenance</li>
+                  <li>Website updates and modifications</li>
+                  <li>Database integration</li>
+                  <li>Payment gateway integration</li>
+                  <li>Third-party API integration</li>
+                  <li>Hosting and deployment assistance</li>
+                </ul>
+
+                <p>
+                  The exact services provided will depend on the project
+                  requirements agreed upon between the client and{' '}
+                  {BUSINESS.name}.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 3 */}
+            <section id="client-engagement">
+              <SectionHeader
+                icon={Handshake}
+                title="3. Client Engagement"
+              />
+
+              <ContentBox>
+                <p>
+                  Before starting a project, the client and{' '}
+                  {BUSINESS.name} may agree upon the project requirements,
+                  scope, estimated timeline, pricing, deliverables, and
+                  payment schedule.
+                </p>
+
+                <p>
+                  Project communication may take place through email, phone,
+                  WhatsApp, meetings, or other communication methods agreed
+                  upon by both parties.
+                </p>
+
+                <p>
+                  A project may begin only after the required information,
+                  approvals, and applicable advance payment have been received.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 4 */}
+            <section id="pricing">
+              <SectionHeader
+                icon={CreditCard}
+                title="4. Pricing & Quotations"
+              />
+
+              <ContentBox>
+                <p>
+                  Pricing for each project depends on the project's scope,
+                  features, complexity, technology requirements, integrations,
+                  and estimated development effort.
+                </p>
+
+                <p>
+                  Any quotation provided to a client may include the agreed
+                  development scope and applicable charges.
+                </p>
+
+                <p>
+                  Additional features or requirements that are outside the
+                  original agreed scope may result in additional charges.
+                </p>
+
+                <p>
+                  A quotation may have a validity period specified in the
+                  quotation or proposal.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 5 */}
+            <section id="payments">
+              <SectionHeader
+                icon={Wallet}
+                title="5. Payment Terms"
+              />
+
+              <ContentBox>
+                <p>
+                  Clients are required to make payments according to the
+                  payment schedule agreed for the project.
+                </p>
+
+                <ul>
+                  <li>
+                    An advance payment may be required before development
+                    begins.
+                  </li>
+                  <li>
+                    Milestone payments may be required for larger projects.
+                  </li>
+                  <li>
+                    Final payment may be required before final delivery,
+                    deployment, or transfer of specified project assets.
+                  </li>
+                  <li>
+                    Payment gateway or transaction charges, where applicable,
+                    may be borne by the client if agreed in advance.
+                  </li>
+                </ul>
+
+                <p>
+                  Work may be paused if an agreed payment becomes overdue.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 6 */}
+            <section id="project-scope">
+              <SectionHeader
+                icon={CheckCircle}
+                title="6. Project Scope & Deliverables"
+              />
+
+              <ContentBox>
+                <p>
+                  Development work will be performed according to the scope
+                  agreed with the client.
+                </p>
+
+                <p>
+                  The project scope may specify the pages, features,
+                  integrations, design requirements, technology, and other
+                  deliverables.
+                </p>
+
+                <p>
+                  Features or functionality that are not included in the
+                  agreed scope may be treated as additional work.
+                </p>
+
+                <p>
+                  Third-party services such as hosting, domain registration,
+                  payment gateways, APIs, plugins, email services, or other
+                  external platforms may be subject to separate fees and their
+                  own terms.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 7 */}
+            <section id="client-responsibilities">
+              <SectionHeader
+                icon={User}
+                title="7. Client Responsibilities"
+              />
+
+              <ContentBox>
+                <p>
+                  The client is responsible for providing accurate and
+                  necessary information required for the project.
+                </p>
+
+                <ul>
+                  <li>
+                    Providing content, images, logos, documents, and other
+                    required materials.
+                  </li>
+                  <li>
+                    Providing accurate business and contact information.
+                  </li>
+                  <li>
+                    Providing timely feedback and approvals.
+                  </li>
+                  <li>
+                    Ensuring that supplied content does not violate applicable
+                    laws or third-party rights.
+                  </li>
+                  <li>
+                    Providing required access to hosting, domains, APIs, or
+                    third-party services when necessary.
+                  </li>
+                </ul>
+
+                <p>
+                  Delays in receiving required information or approvals may
+                  affect the project timeline.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 8 */}
+            <section id="revisions">
+              <SectionHeader
+                icon={RefreshCw}
+                title="8. Revisions & Change Requests"
+              />
+
+              <ContentBox>
+                <p>
+                  The number of revisions included in a project may depend on
+                  the quotation or project agreement.
+                </p>
+
+                <p>
+                  Minor changes within the agreed scope may be included where
+                  applicable.
+                </p>
+
+                <p>
+                  Major design changes, new features, additional pages,
+                  functionality changes, or requirements introduced after
+                  approval may be treated as additional work.
+                </p>
+
+                <p>
+                  Additional charges and timelines for such work will be
+                  communicated to the client where applicable.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 9 */}
+            <section id="intellectual-property">
+              <SectionHeader
+                icon={Shield}
+                title="9. Intellectual Property"
+              />
+
+              <ContentBox>
+                <p>
+                  Ownership and usage rights for project-specific deliverables
+                  will depend on the agreement between the client and{' '}
+                  {BUSINESS.name}.
+                </p>
+
+                <p>
+                  Unless otherwise agreed, pre-existing code, reusable
+                  components, frameworks, libraries, development tools,
+                  templates, techniques, and third-party materials remain
+                  subject to their respective ownership and licensing terms.
+                </p>
+
+                <p>
+                  Third-party software, libraries, fonts, images, APIs, and
+                  other resources may be governed by their own licenses.
+                </p>
+
+                <p>
+                  The client is responsible for ensuring that materials
+                  supplied by the client can legally be used in the project.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 10 */}
+            <section id="referral-program">
+              <SectionHeader
+                icon={Users}
+                title="10. Referral Program"
+              />
+
+              <ContentBox>
+                <p>
+                  {BUSINESS.name} may operate a referral program for individuals
+                  or partners who introduce potential clients for web
+                  development services.
+                </p>
+
+                <p>
+                  A referral partner may receive a commission when an eligible
+                  referral becomes a qualifying paid client, subject to the
+                  applicable referral rules.
+                </p>
+
+                <p>
+                  Participation in the referral program does not guarantee
+                  that every referral will result in a commission.
+                </p>
+
+                <ul>
+                  <li>
+                    The referred person must be a genuine potential client.
+                  </li>
+                  <li>
+                    Duplicate or previously known leads may not qualify.
+                  </li>
+                  <li>
+                    Self-referrals may not qualify unless specifically
+                    approved.
+                  </li>
+                  <li>
+                    The referral must be attributable to the registered
+                    referral partner.
+                  </li>
+                  <li>
+                    The resulting client must complete the applicable payment
+                    requirements.
+                  </li>
+                </ul>
+
+                <p>
+                  {BUSINESS.name} may review and validate referrals before
+                  approving commission eligibility.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 11 */}
+            <section id="referral-commission">
+              <SectionHeader
+                icon={Award}
+                title="11. Referral Commission & Payouts"
+              />
+
+              <ContentBox>
+                <p>
+                  Referral commission rates and eligibility requirements may
+                  vary depending on the applicable referral offer or agreement.
+                </p>
+
+                <p>
+                  A commission becomes payable only after the referred client
+                  has completed the qualifying payment and the referral has
+                  been verified.
+                </p>
+
+                <p>
+                  Referral payouts may be processed through the payment method
+                  supported by the referral program.
+                </p>
+
+                <ul>
+                  <li>
+                    Referral information must be accurate and complete.
+                  </li>
+                  <li>
+                    The referral partner must provide valid payout details when
+                    requested.
+                  </li>
+                  <li>
+                    Incorrect bank or payment details may delay the payout.
+                  </li>
+                  <li>
+                    Pending, cancelled, refunded, disputed, or fraudulent
+                    transactions may not qualify for commission.
+                  </li>
+                  <li>
+                    Commission calculations may be subject to applicable
+                    deductions, taxes, or adjustments where required.
+                  </li>
+                </ul>
+
+                <p>
+                  {BUSINESS.name} reserves the right to verify referral
+                  activity before processing a payout.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 12 */}
+            <section id="prohibited">
+              <SectionHeader
+                icon={Ban}
+                title="12. Prohibited Activities"
+              />
+
+              <ContentBox>
+                <p>
+                  Users and referral partners must not use the website,
+                  services, or referral program for fraudulent, abusive, or
+                  unlawful activities.
+                </p>
+
+                <ul>
+                  <li>Creating fake referrals or fake client accounts.</li>
+                  <li>Submitting duplicate or misleading leads.</li>
+                  <li>Using spam to generate referrals.</li>
+                  <li>
+                    Making false claims about {BUSINESS.name} or its services.
+                  </li>
+                  <li>
+                    Misrepresenting yourself as an employee or authorized
+                    representative.
+                  </li>
+                  <li>
+                    Using unauthorized promotional material or trademarks.
+                  </li>
+                  <li>
+                    Attempting to manipulate referral tracking or commissions.
+                  </li>
+                  <li>
+                    Using automated methods to abuse the referral system.
+                  </li>
+                </ul>
+
+                <p>
+                  Suspected fraudulent activity may result in commission
+                  cancellation, account suspension, or termination.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 13 */}
+            <section id="cancellation">
+              <SectionHeader
+                icon={RefreshCw}
+                title="13. Cancellation & Refunds"
+              />
+
+              <ContentBox>
+                <p>
+                  Cancellation and refund eligibility depends on the nature of
+                  the service, work already completed, project stage, and the
+                  agreed payment terms.
+                </p>
+
+                <p>
+                  Once development work has started, payments for completed
+                  work, allocated development time, third-party expenses, or
+                  delivered work may not be refundable unless otherwise agreed.
+                </p>
+
+                <p>
+                  If a project is cancelled before work begins, any applicable
+                  refund will be considered according to the specific project
+                  agreement and applicable expenses.
+                </p>
+
+                <p>
+                  Referral commissions associated with cancelled, refunded, or
+                  reversed client payments may be cancelled or adjusted.
+                </p>
+
+                <p>
+                  For more information about cancellations and refunds, please
+                  refer to the{' '}
                   <Link
                     to="/refund-cancellation"
-                    className="px-6 py-3 rounded-lg inline-flex items-center gap-2 border border-red-600/30 text-white hover:bg-red-600/10 hover:border-red-500/50 transition-all"
+                    className="text-purple-400 hover:text-purple-300 underline"
                   >
-                    Read Refund Policy
+                    Refund & Cancellation Policy
+                  </Link>
+                  .
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 14 */}
+            <section id="termination">
+              <SectionHeader
+                icon={AlertTriangle}
+                title="14. Suspension & Termination"
+              />
+
+              <ContentBox>
+                <p>
+                  We may suspend or terminate access to the website, referral
+                  program, or related services where necessary, including in
+                  cases involving:
+                </p>
+
+                <ul>
+                  <li>Fraudulent activity.</li>
+                  <li>Violation of these Terms & Conditions.</li>
+                  <li>Abuse of the referral program.</li>
+                  <li>Unlawful activity.</li>
+                  <li>Security risks.</li>
+                  <li>False or misleading information.</li>
+                </ul>
+
+                <p>
+                  Termination does not remove any payment obligations or other
+                  rights and responsibilities that arose before termination.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 15 */}
+            <section id="liability">
+              <SectionHeader
+                icon={Scale}
+                title="15. Limitation of Liability"
+              />
+
+              <ContentBox>
+                <p>
+                  {BUSINESS.name} will make reasonable efforts to provide
+                  agreed services professionally and within the agreed scope.
+                </p>
+
+                <p>
+                  However, we are not responsible for failures or delays caused
+                  by circumstances outside our reasonable control, including
+                  third-party hosting providers, payment gateways, APIs,
+                  internet outages, domain providers, external software, or
+                  other third-party services.
+                </p>
+
+                <p>
+                  We are not responsible for losses resulting from inaccurate
+                  information, unauthorized access caused by the client's own
+                  credentials, misuse of the delivered website, or third-party
+                  service failures.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 16 */}
+            <section id="changes">
+              <SectionHeader
+                icon={FileText}
+                title="16. Changes to Services & Referral Program"
+              />
+
+              <ContentBox>
+                <p>
+                  {BUSINESS.name} may modify, update, suspend, or discontinue
+                  any website feature, service, pricing structure, or referral
+                  program rule.
+                </p>
+
+                <p>
+                  Where appropriate, significant changes to these Terms &
+                  Conditions may be published on this page with an updated
+                  effective date.
+                </p>
+
+                <p>
+                  Continued use of the website or participation in the
+                  referral program after changes are published constitutes
+                  acceptance of the updated terms.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* 17 */}
+            <section id="contact">
+              <SectionHeader
+                icon={Mail}
+                title="17. Contact Information"
+              />
+
+              <ContentBox>
+                <p>
+                  If you have questions regarding these Terms & Conditions,
+                  web development services, payments, cancellations, or the
+                  referral program, you can contact us using the information
+                  below.
+                </p>
+
+                <div className="grid md:grid-cols-3 gap-4 mt-6">
+                  {/* Email */}
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="card-gradient rounded-xl p-5 border border-white/5 hover:border-purple-500/40 transition-colors"
+                  >
+                    <Mail className="w-6 h-6 text-purple-400 mb-3" />
+
+                    <p className="text-sm text-gray-400 mb-1">
+                      Email
+                    </p>
+
+                    <p className="text-white break-all">
+                      {BUSINESS.email}
+                    </p>
+                  </a>
+
+                  {/* Phone */}
+                  <a
+                    href={`tel:${BUSINESS.phone}`}
+                    className="card-gradient rounded-xl p-5 border border-white/5 hover:border-purple-500/40 transition-colors"
+                  >
+                    <Phone className="w-6 h-6 text-purple-400 mb-3" />
+
+                    <p className="text-sm text-gray-400 mb-1">
+                      Phone
+                    </p>
+
+                    <p className="text-white">
+                      {BUSINESS.phone}
+                    </p>
+                  </a>
+
+                  {/* Address */}
+                  <div className="card-gradient rounded-xl p-5 border border-white/5">
+                    <MapPin className="w-6 h-6 text-purple-400 mb-3" />
+
+                    <p className="text-sm text-gray-400 mb-1">
+                      Business Address
+                    </p>
+
+                    <p className="text-white text-sm leading-relaxed">
+                      {BUSINESS.address}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 p-5 rounded-xl bg-purple-500/5 border border-purple-500/10">
+                  <p className="text-gray-300">
+                    <span className="font-semibold text-white">
+                      Website:
+                    </span>{' '}
+                    {BUSINESS.website}
+                  </p>
+                </div>
+              </ContentBox>
+            </section>
+
+            {/* 18 */}
+            <section id="governing-law">
+              <SectionHeader
+                icon={Gavel}
+                title="18. Governing Law & Jurisdiction"
+              />
+
+              <ContentBox>
+                <p>
+                  These Terms & Conditions shall be governed by and interpreted
+                  in accordance with the applicable laws of India.
+                </p>
+
+                <p>
+                  Any dispute arising from the use of this website, the
+                  services, payments, or the referral program shall be subject
+                  to the applicable courts and legal jurisdiction in India.
+                </p>
+
+                <p>
+                  Nothing in these Terms & Conditions is intended to limit any
+                  rights or protections that cannot legally be excluded under
+                  applicable law.
+                </p>
+              </ContentBox>
+            </section>
+
+            {/* Final Contact Card */}
+            <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-900/20 via-gray-900 to-blue-900/10 p-8 md:p-10">
+              <div className="relative">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+                    <Mail className="w-5 h-5 text-purple-400" />
+                  </div>
+
+                  <h2 className="text-2xl font-bold text-white">
+                    Questions About These Terms?
+                  </h2>
+                </div>
+
+                <p className="text-gray-400 leading-relaxed max-w-2xl">
+                  If you have any questions about our web development
+                  services, payment terms, referral program, cancellations, or
+                  these Terms & Conditions, please contact us.
+                </p>
+
+                <div className="flex flex-wrap gap-4 mt-6">
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-medium transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Email Us
+                  </a>
+
+                  <a
+                    href={`tel:${BUSINESS.phone}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    Call Us
+                  </a>
+
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium transition-colors"
+                  >
                     <ChevronRight className="w-4 h-4" />
+                    Contact Page
                   </Link>
                 </div>
               </div>
             </div>
+
+            {/* Footer Navigation */}
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 pt-6 border-t border-white/10">
+              <Link
+                to="/privacy-policy"
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Privacy Policy
+              </Link>
+
+              <Link
+                to="/refund-cancellation"
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Refund & Cancellation
+              </Link>
+
+              <Link
+                to="/contact"
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Contact Us
+              </Link>
+
+              <Link
+                to="/"
+                className="text-sm text-gray-400 hover:text-white transition-colors"
+              >
+                Home
+              </Link>
+            </div>
+
+            {/* Copyright */}
+            <div className="text-center text-sm text-gray-500 pt-2">
+              © {new Date().getFullYear()} {BUSINESS.name}. All rights
+              reserved.
+            </div>
           </div>
         </div>
-      </section>
+      </main>
     </div>
   );
 }

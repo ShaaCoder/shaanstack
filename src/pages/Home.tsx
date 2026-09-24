@@ -14,8 +14,8 @@ export default function Home() {
   }, [refCode]);
 
   const services = [
-    { icon: Code, title: 'Web Development', desc: 'Lightning-fast, SEO-optimized websites built with modern frameworks.' },
-    { icon: AppWindow, title: 'Web Apps', desc: 'Full-featured web applications tailored to your business needs.' },
+    { icon: Code, title: 'webDevelopment', desc: 'Lightning-fast, SEO-optimized websites built with modern frameworks.' },
+    { icon: AppWindow, title: 'webApps', desc: 'Full-featured webapplications tailored to your business needs.' },
     { icon: Layers, title: 'Custom Development', desc: 'Bespoke software solutions for unique business challenges.' },
     { icon: Brain, title: 'AI Tools', desc: 'Cutting-edge AI integrations and tools that give you the edge.' },
   ];
@@ -45,7 +45,7 @@ export default function Home() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-            From stunning websites to powerful web apps, custom development, and AI tools —
+            From stunning websites to powerful webapps, custom development, and AI tools —
             we deliver solutions that scale with your vision.
           </p>
 
@@ -110,7 +110,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-red-500 font-medium text-sm uppercase tracking-widest mb-3">Why WebSpider</p>
+              <p className="text-red-500 font-medium text-sm uppercase tracking-widest mb-3">Why web</p>
               <h2 className="font-display text-4xl md:text-5xl text-white mb-6">
                 We Don't Just Code.
                 <br />

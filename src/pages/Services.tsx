@@ -5,14 +5,14 @@ export default function Services() {
   const services = [
     {
       icon: Code,
-      title: 'Web Development',
+      title: 'webDevelopment',
       desc: 'Custom websites built with modern frameworks like React, Next.js, and Vue. Fast, responsive, and SEO-ready.',
       features: ['Responsive Design', 'SEO Optimization', 'Performance Tuning', 'CMS Integration'],
     },
     {
       icon: AppWindow,
-      title: 'Web Applications',
-      desc: 'Full-stack web applications with authentication, dashboards, real-time features, and more.',
+      title: 'webApplications',
+      desc: 'Full-stack webapplications with authentication, dashboards, real-time features, and more.',
       features: ['User Authentication', 'Admin Dashboards', 'API Development', 'Real-time Features'],
     },
     {
@@ -70,7 +70,7 @@ export default function Services() {
             Everything You Need To <span className="text-red-500 text-glow-red">Succeed Online</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            From a single landing page to a full-scale web application, we provide the full spectrum
+            From a single landing page to a full-scale webapplication, we provide the full spectrum
             of digital services to bring your vision to life.
           </p>
         </div>

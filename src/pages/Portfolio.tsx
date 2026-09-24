@@ -10,18 +10,18 @@ type ProjectItem = {
 };
 
 const projects: ProjectItem[] = [
-  { title: 'FinTrack Dashboard', category: 'Web App', desc: 'A financial tracking dashboard with real-time analytics and reporting.', tags: ['React', 'Supabase', 'Charts'] },
+  { title: 'FinTrack Dashboard', category: 'webApp', desc: 'A financial tracking dashboard with real-time analytics and reporting.', tags: ['React', 'Supabase', 'Charts'] },
   { title: 'ShopWave E-Commerce', category: 'E-Commerce', desc: 'Full-featured online store with cart, payments, and inventory management.', tags: ['Next.js', 'Stripe', 'PostgreSQL'] },
   { title: 'AI Content Studio', category: 'AI Tool', desc: 'AI-powered content generation platform with multi-language support.', tags: ['React', 'OpenAI', 'TailwindCSS'] },
-  { title: 'TaskFlow PM', category: 'Web App', desc: 'Project management tool with Kanban boards, team collaboration, and time tracking.', tags: ['Vue', 'Node.js', 'WebSocket'] },
-  { title: 'MedBook Portal', category: 'Web App', desc: 'Healthcare appointment booking system with doctor schedules and patient records.', tags: ['React', 'Express', 'MongoDB'] },
+  { title: 'TaskFlow PM', category: 'webApp', desc: 'Project management tool with Kanban boards, team collaboration, and time tracking.', tags: ['Vue', 'Node.js', 'WebSocket'] },
+  { title: 'MedBook Portal', category: 'webApp', desc: 'Healthcare appointment booking system with doctor schedules and patient records.', tags: ['React', 'Express', 'MongoDB'] },
   { title: 'PixelForge CMS', category: 'Custom Dev', desc: 'Custom content management system with drag-and-drop page builder.', tags: ['Next.js', 'GraphQL', 'Prisma'] },
   { title: 'ChatBot Pro', category: 'AI Tool', desc: 'Intelligent customer support chatbot with NLP and sentiment analysis.', tags: ['Python', 'TensorFlow', 'FastAPI'] },
   { title: 'CloudSync API', category: 'Custom Dev', desc: 'Enterprise API gateway with rate limiting, auth, and monitoring.', tags: ['Go', 'Docker', 'Kubernetes'] },
-  { title: 'EduLearn Platform', category: 'Web App', desc: 'Online learning platform with video courses, quizzes, and certificates.', tags: ['React', 'Django', 'Redis'] },
+  { title: 'EduLearn Platform', category: 'webApp', desc: 'Online learning platform with video courses, quizzes, and certificates.', tags: ['React', 'Django', 'Redis'] },
 ];
 
-const categories = ['All', 'Web App', 'E-Commerce', 'AI Tool', 'Custom Dev'];
+const categories = ['All', 'webApp', 'E-Commerce', 'AI Tool', 'Custom Dev'];
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('All');
@@ -38,7 +38,7 @@ export default function Portfolio() {
             Projects We're <span className="text-red-500 text-glow-red">Proud Of</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            A selection of our recent work across web development, custom software, and AI tools.
+            A selection of our recent work across webdevelopment, custom software, and AI tools.
           </p>
         </div>
       </section>

@@ -38,10 +38,10 @@ export default function Blog() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p className="text-red-500 font-medium text-sm uppercase tracking-widest mb-3">Insights & Ideas</p>
           <h1 className="font-display text-5xl md:text-6xl text-white mb-6">
-            The <span className="text-red-500 text-glow-red">WebSpider</span> Journal
+            The <span className="text-red-500 text-glow-red">web</span> Journal
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Practical ideas about web development, AI, custom software, and growing a digital business.
+            Practical ideas about webdevelopment, AI, custom software, and growing a digital business.
           </p>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default function Blog() {
                   <div className="p-6">
                     <div className="flex items-center gap-2 text-xs text-gray-500 mb-3"><Calendar className="w-3.5 h-3.5" />{new Date(post.created_at).toLocaleDateString()}</div>
                     <h2 className="font-display text-xl text-white mb-3 group-hover:text-red-500 transition-colors">{post.title}</h2>
-                    <p className="text-sm text-gray-400 leading-relaxed mb-5">{post.excerpt ?? 'Read the latest from WebSpider.'}</p>
+                    <p className="text-sm text-gray-400 leading-relaxed mb-5">{post.excerpt ?? 'Read the latest from web.'}</p>
                     <Link to={`/blog/${post.slug}`} className="inline-flex items-center gap-2 text-sm text-red-500 hover:text-red-400">Read article <ArrowRight className="w-4 h-4" /></Link>
                   </div>
                 </article>

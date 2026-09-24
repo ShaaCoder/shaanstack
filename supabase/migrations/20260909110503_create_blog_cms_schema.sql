@@ -131,7 +131,7 @@ CREATE INDEX IF NOT EXISTS idx_blog_posts_created_at ON blog_posts(created_at DE
 
 -- Insert default categories
 INSERT INTO blog_categories (name, slug) VALUES
-  ('Web Development', 'web-development'),
+  ('webDevelopment', 'web-development'),
   ('AI & Machine Learning', 'ai-machine-learning'),
   ('Custom Software', 'custom-software'),
   ('Agency News', 'agency-news'),

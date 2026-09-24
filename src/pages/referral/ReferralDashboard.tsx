@@ -128,12 +128,12 @@ export default function ReferralDashboard() {
   };
 
   const shareWhatsApp = () => {
-    const text = `Check out WebSpider - they build amazing websites and apps! ${referralLink}`;
+    const text = `Check out web - they build amazing websites and apps! ${referralLink}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const shareTelegram = () => {
-    const text = `Check out WebSpider - they build amazing websites and apps!`;
+    const text = `Check out web - they build amazing websites and apps!`;
     window.open(`https://t.me/share/url?url=${encodeURIComponent(referralLink)}&text=${encodeURIComponent(text)}`, '_blank');
   };
 

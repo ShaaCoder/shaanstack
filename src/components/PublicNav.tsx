@@ -38,7 +38,7 @@ export default function PublicNav() {
             <Shield className="w-6 h-6 text-white" strokeWidth={2.5} />
           </div>
           <span className="font-display text-xl text-white tracking-wide">
-            WEB<span className="text-red-500">SPIDER</span>
+            Shantanu<span className="text-red-500">Bhora</span>
           </span>
         </Link>
 

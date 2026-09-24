@@ -78,7 +78,7 @@ export default function AdminLogin() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-black/50 border border-gray-800 rounded-lg pl-11 pr-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
-                  placeholder="admin@webspider.agency"
+                  placeholder="admin@web.agency"
                 />
               </div>
             </div>

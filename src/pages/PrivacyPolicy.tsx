@@ -1,30 +1,110 @@
 import { Link } from 'react-router-dom';
-import { Shield, Mail, Phone, MapPin, ChevronRight, Clock, RefreshCw, UserCheck, CreditCard, Cookie, Eye, Lock, Database, FileText } from 'lucide-react';
+import {
+  Shield,
+  Mail,
+  Phone,
+  MapPin,
+  ChevronRight,
+  Clock,
+  RefreshCw,
+  UserCheck,
+  CreditCard,
+  Cookie,
+  Eye,
+  Lock,
+  Database,
+  FileText,
+  Briefcase,
+  Users,
+  Handshake,
+  Globe,
+  Server,
+  CheckCircle,
+  Gavel,
+} from 'lucide-react';
 
 const BUSINESS = {
-  name: '[Your Academy Name]',
-  email: 'support@[your-academy-domain].com',
-  phone: '[+XX XXX XXX XXXX]',
-  address: '[Street Address], [City], [State/Region], [Postal Code], [Country]',
-  website: '[your-academy-domain].com',
-  effectiveDate: '[Month Day, Year]',
-  lastUpdated: '[Month Day, Year]',
+  name: 'Shantanu Bhora',
+  email: 'newstack8810@gmail.com',
+  phone: '8810524651',
+  address:
+    'A-309, 2nd Floor, Landmark Vijay Vihar Petrol Pump & Mount Abu Junior School, Sector-4, Rohini, Delhi-85, India',
+  website: 'shantanubhora.in',
+  effectiveDate: 'September 25, 2026',
+  lastUpdated: 'September 25, 2026',
 };
 
 const toc = [
-  { id: 'information-collected', label: 'Information We Collect', icon: Database },
-  { id: 'account-info', label: 'Account Information', icon: UserCheck },
-  { id: 'course-info', label: 'Student, Course & Enrollment', icon: FileText },
-  { id: 'payment-info', label: 'Payment-Related Information', icon: CreditCard },
-  { id: 'usage-info', label: 'Website Usage Information', icon: Eye },
-  { id: 'cookies', label: 'Cookies & Similar Technologies', icon: Cookie },
-  { id: 'how-used', label: 'How Information Is Used', icon: RefreshCw },
-  { id: 'data-sharing', label: 'Data Sharing & Service Providers', icon: Shield },
-  { id: 'data-security', label: 'Data Security', icon: Lock },
-  { id: 'data-retention', label: 'Data Retention', icon: Clock },
-  { id: 'user-rights', label: 'Your Rights as a User', icon: UserCheck },
-  { id: 'contact', label: 'Contact Information', icon: Mail },
-  { id: 'policy-updates', label: 'Policy Updates', icon: RefreshCw },
+  {
+    id: 'information-collected',
+    label: 'Information We Collect',
+    icon: Database,
+  },
+  {
+    id: 'contact-information',
+    label: 'Contact & Client Information',
+    icon: UserCheck,
+  },
+  {
+    id: 'project-information',
+    label: 'Project Information',
+    icon: Briefcase,
+  },
+  {
+    id: 'payment-information',
+    label: 'Payment Information',
+    icon: CreditCard,
+  },
+  {
+    id: 'website-usage',
+    label: 'Website Usage Information',
+    icon: Eye,
+  },
+  {
+    id: 'cookies',
+    label: 'Cookies & Similar Technologies',
+    icon: Cookie,
+  },
+  {
+    id: 'how-used',
+    label: 'How We Use Information',
+    icon: RefreshCw,
+  },
+  {
+    id: 'referral-information',
+    label: 'Referral Program Information',
+    icon: Users,
+  },
+  {
+    id: 'data-sharing',
+    label: 'Data Sharing & Service Providers',
+    icon: Shield,
+  },
+  {
+    id: 'data-security',
+    label: 'Data Security',
+    icon: Lock,
+  },
+  {
+    id: 'data-retention',
+    label: 'Data Retention',
+    icon: Clock,
+  },
+  {
+    id: 'your-rights',
+    label: 'Your Privacy Rights',
+    icon: UserCheck,
+  },
+  {
+    id: 'contact',
+    label: 'Contact Information',
+    icon: Mail,
+  },
+  {
+    id: 'policy-updates',
+    label: 'Policy Updates',
+    icon: RefreshCw,
+  },
 ];
 
 export default function PrivacyPolicy() {
@@ -37,23 +117,35 @@ export default function PrivacyPolicy() {
             <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center">
               <Shield className="w-6 h-6 text-red-500" />
             </div>
+
             <p className="text-red-500 font-semibold text-sm uppercase tracking-[0.2em]">
               Legal
             </p>
           </div>
+
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-5">
-            Privacy <span className="text-red-500 text-glow-red">Policy</span>
+            Privacy{' '}
+            <span className="text-red-500 text-glow-red">
+              Policy
+            </span>
           </h1>
+
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-3xl">
-            This Privacy Policy describes how <strong className="text-white">{BUSINESS.name}</strong> ("we", "us", "our")
-            collects, uses, stores, shares, and protects your personal information when you use our website, courses,
-            and related services. Please read this policy carefully.
+            This Privacy Policy explains how{' '}
+            <strong className="text-white">
+              {BUSINESS.name}
+            </strong>{' '}
+            collects, uses, stores, shares, and protects information when you
+            visit {BUSINESS.website}, contact us, purchase our web development
+            services, or participate in our referral program.
           </p>
+
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-500">
             <span className="flex items-center gap-2">
               <Clock className="w-4 h-4" />
               Effective: {BUSINESS.effectiveDate}
             </span>
+
             <span className="flex items-center gap-2">
               <RefreshCw className="w-4 h-4" />
               Last updated: {BUSINESS.lastUpdated}
@@ -62,19 +154,22 @@ export default function PrivacyPolicy() {
         </div>
       </section>
 
-      {/* Content + TOC */}
+      {/* Content */}
       <section className="py-16 md:py-20 bg-black">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 lg:gap-14 items-start">
-            {/* Sidebar TOC */}
+
+            {/* Sidebar */}
             <aside className="lg:sticky lg:top-28">
               <div className="card-gradient rounded-2xl p-5">
                 <h4 className="font-display text-white text-sm uppercase tracking-wider mb-4">
                   Table of Contents
                 </h4>
+
                 <ul className="space-y-1">
                   {toc.map((item) => {
                     const Icon = item.icon;
+
                     return (
                       <li key={item.id}>
                         <a
@@ -82,7 +177,9 @@ export default function PrivacyPolicy() {
                           className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-red-600/10 transition-colors"
                         >
                           <Icon className="w-3.5 h-3.5 text-red-500 shrink-0" />
+
                           <span>{item.label}</span>
+
                           <ChevronRight className="w-3 h-3 ml-auto opacity-50" />
                         </a>
                       </li>
@@ -92,463 +189,871 @@ export default function PrivacyPolicy() {
               </div>
             </aside>
 
-            {/* Main content */}
+            {/* Main Content */}
             <div className="space-y-12">
+
+              {/* Introduction */}
+              <div className="card-gradient rounded-2xl p-6 md:p-8">
+                <p className="text-gray-300 leading-relaxed">
+                  Your privacy is important to us. This Privacy Policy
+                  describes how we handle personal information collected through
+                  our website and in connection with our web development
+                  services and referral program.
+                </p>
+
+                <p className="text-gray-400 leading-relaxed mt-4">
+                  By using our website or providing information to us, you
+                  acknowledge that you have read and understood this Privacy
+                  Policy.
+                </p>
+
+                <p className="text-gray-400 leading-relaxed mt-4">
+                  This policy applies to information collected through{' '}
+                  <span className="text-white">
+                    {BUSINESS.website}
+                  </span>{' '}
+                  and through direct communication with us.
+                </p>
+              </div>
+
               {/* 1 */}
-              <section id="information-collected" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Database className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">1. Information We Collect</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="information-collected"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Database}
+                  title="1. Information We Collect"
+                />
+
+                <ContentBox>
                   <p>
-                    We collect information you provide directly to us and information that is collected automatically
-                    when you use our services. We only collect information that is reasonably necessary for the
-                    operation of our academy and the delivery of our courses.
+                    We may collect information that you provide directly to us
+                    and information that is automatically collected when you
+                    interact with our website or services.
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Information you voluntarily submit when creating an account, enrolling in a course, or contacting support.</li>
-                    <li>Payment and billing information (processed through our payment processors; we do not store full card numbers).</li>
-                    <li>Information about your use of our website, courses, and learning tools.</li>
-                    <li>Information from cookies and similar technologies as described in this policy.</li>
+
+                  <p>
+                    The information we collect depends on how you interact
+                    with us.
+                  </p>
+
+                  <ul>
+                    <li>
+                      Information provided through contact forms.
+                    </li>
+                    <li>
+                      Information provided when requesting a quotation.
+                    </li>
+                    <li>
+                      Information provided when purchasing our services.
+                    </li>
+                    <li>
+                      Information provided when registering for the referral
+                      program.
+                    </li>
+                    <li>
+                      Payment and transaction-related information.
+                    </li>
+                    <li>
+                      Website usage and technical information.
+                    </li>
+                    <li>
+                      Information provided during project communication.
+                    </li>
                   </ul>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 2 */}
-              <section id="account-info" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <UserCheck className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">2. Account Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
-                  <p>When you create a student account on our platform, we may collect the following account information:</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h4 className="text-white font-semibold mb-2">Required</h4>
-                      <ul className="list-disc pl-5 space-y-1 text-gray-400 text-sm">
-                        <li>Full name</li>
-                        <li>Email address</li>
-                        <li>Password (stored in hashed form)</li>
-                      </ul>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h4 className="text-white font-semibold mb-2">Optional</h4>
-                      <ul className="list-disc pl-5 space-y-1 text-gray-400 text-sm">
-                        <li>Profile photo</li>
-                        <li>Phone number</li>
-                        <li>Biography / About section</li>
-                        <li>Social media links</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <p className="text-gray-400 text-sm">
-                    You are responsible for maintaining the confidentiality of your account credentials and for all
-                    activities conducted under your account. Notify us immediately of any unauthorized account use.
+              <section
+                id="contact-information"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={UserCheck}
+                  title="2. Contact & Client Information"
+                />
+
+                <ContentBox>
+                  <p>
+                    When you contact us, request a quotation, or discuss a
+                    project, we may collect information necessary to respond to
+                    your request.
                   </p>
-                </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <InfoCard
+                      title="Contact Details"
+                      items={[
+                        'Full name',
+                        'Email address',
+                        'Phone number',
+                        'Business name',
+                        'Business address, where applicable',
+                      ]}
+                    />
+
+                    <InfoCard
+                      title="Communication Information"
+                      items={[
+                        'Project requirements',
+                        'Messages and enquiries',
+                        'Quotation requests',
+                        'Feedback',
+                        'Support requests',
+                      ]}
+                    />
+                  </div>
+
+                  <p className="text-gray-400 text-sm">
+                    We use this information to communicate with you and provide
+                    the requested services.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 3 */}
-              <section id="course-info" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <FileText className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">3. Student, Course & Enrollment Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
-                  <p>When you enroll in or participate in a course, we may collect and process the following:</p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>Course enrollments, access history, and progress (lessons completed, quizzes, assignments).</li>
-                    <li>Test and assessment results, grades, and certificates earned.</li>
-                    <li>Assignments submitted, projects uploaded, and comments in course discussion forums.</li>
-                    <li>Messages exchanged with instructors, teaching assistants, or support staff.</li>
-                    <li>Refund or cancellation requests and their outcomes.</li>
-                    <li>Referral information (if you joined through a referral link).</li>
-                  </ul>
-                  <p className="text-gray-400 text-sm">
-                    This information is used to deliver course content, track your progress, issue certificates,
-                    improve the quality of teaching, and provide educational support.
+              <section
+                id="project-information"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Briefcase}
+                  title="3. Project Information"
+                />
+
+                <ContentBox>
+                  <p>
+                    When you hire us for web development or related services,
+                    we may collect and process information required to complete
+                    your project.
                   </p>
-                </div>
+
+                  <ul>
+                    <li>
+                      Website and application requirements.
+                    </li>
+                    <li>
+                      Business information supplied for the project.
+                    </li>
+                    <li>
+                      Logos, images, documents, and other client-provided
+                      content.
+                    </li>
+                    <li>
+                      Domain and hosting information where access is required.
+                    </li>
+                    <li>
+                      API and third-party integration information where
+                      applicable.
+                    </li>
+                    <li>
+                      Project communication and approvals.
+                    </li>
+                  </ul>
+
+                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
+                    <p className="text-yellow-400 text-sm font-semibold mb-1">
+                      Important
+                    </p>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      Clients should not provide passwords, payment card
+                      details, authentication codes, or other highly sensitive
+                      credentials through ordinary contact forms or unsecured
+                      communication channels unless specifically required
+                      through an appropriate secure method.
+                    </p>
+                  </div>
+                </ContentBox>
               </section>
 
               {/* 4 */}
-              <section id="payment-info" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <CreditCard className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">4. Payment-Related Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="payment-information"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={CreditCard}
+                  title="4. Payment Information"
+                />
+
+                <ContentBox>
                   <p>
-                    When you purchase a course or paid service, we collect information necessary to process your payment
-                    and maintain a record of the transaction.
+                    When you make a payment for our services, we may receive
+                    information necessary to identify and reconcile the
+                    transaction.
                   </p>
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10 space-y-3">
-                    <h4 className="text-white font-semibold">Information we collect:</h4>
-                    <ul className="list-disc pl-5 space-y-1.5 text-gray-400 text-sm">
-                      <li>Billing name, billing email, and billing address (when applicable).</li>
-                      <li>Payment amount, currency, course or item purchased.</li>
-                      <li>Order ID, Transaction ID / Payment Reference, and payment status.</li>
-                      <li>Invoice records and payment history.</li>
-                      <li>Refund status, refund amount, and refund transaction references (if applicable).</li>
-                    </ul>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <InfoCard
+                      title="Transaction Information"
+                      items={[
+                        'Customer name',
+                        'Email address',
+                        'Payment amount',
+                        'Currency',
+                        'Order or invoice reference',
+                        'Transaction ID',
+                        'Payment status',
+                        'Refund information, where applicable',
+                      ]}
+                    />
+
+                    <InfoCard
+                      title="Payment Processing"
+                      items={[
+                        'Payment gateway response',
+                        'Transaction confirmation',
+                        'Payment reference',
+                        'Refund status',
+                        'Payment-related communication',
+                      ]}
+                    />
                   </div>
-                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
-                    <p className="text-yellow-400 text-sm font-semibold mb-1">Important</p>
+
+                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+                    <p className="text-white font-semibold mb-2">
+                      Payment Card Security
+                    </p>
+
                     <p className="text-gray-400 text-sm leading-relaxed">
-                      We do <strong className="text-white">NOT</strong> store full payment card numbers, CVV, or
-                      sensitive card authentication data on our servers. All card processing is performed by our
-                      PCI-DSS compliant payment service provider(s). We only receive limited confirmation data such
-                      as the transaction status, transaction reference, last 4 digits, and card brand where provided
-                      by the processor.
+                      We do not intentionally store complete debit card,
+                      credit card, CVV, PIN, or other sensitive card
+                      authentication information on our website servers.
+                      Payment processing is handled by the applicable payment
+                      service provider.
                     </p>
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 5 */}
-              <section id="usage-info" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Eye className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">5. Website Usage Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="website-usage"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Eye}
+                  title="5. Website Usage Information"
+                />
+
+                <ContentBox>
                   <p>
-                    When you visit our website or use our platform, certain information is collected automatically to
-                    help us understand how our services are used and to improve performance and security.
+                    When you visit our website, certain technical information
+                    may be collected automatically.
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>IP address (may be used for approximate geolocation and fraud prevention).</li>
-                    <li>Device type, operating system, browser type and version, and screen resolution.</li>
-                    <li>Referring website or source, exit pages, and pages visited.</li>
-                    <li>Timestamps, session duration, and click/navigation data.</li>
-                    <li>Error logs for debugging and service improvement.</li>
+
+                  <ul>
+                    <li>
+                      IP address.
+                    </li>
+                    <li>
+                      Browser type and version.
+                    </li>
+                    <li>
+                      Operating system and device type.
+                    </li>
+                    <li>
+                      Pages visited.
+                    </li>
+                    <li>
+                      Referring website or source.
+                    </li>
+                    <li>
+                      Approximate session information.
+                    </li>
+                    <li>
+                      Error and diagnostic information.
+                    </li>
                   </ul>
-                </div>
+
+                  <p>
+                    This information may be used to maintain website security,
+                    understand website usage, troubleshoot technical problems,
+                    and improve website performance.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 6 */}
-              <section id="cookies" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Cookie className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">6. Cookies & Similar Technologies</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="cookies"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Cookie}
+                  title="6. Cookies & Similar Technologies"
+                />
+
+                <ContentBox>
                   <p>
-                    We use cookies and similar storage technologies (such as local storage) to operate, secure, and
-                    improve our website. A cookie is a small text file stored on your device that helps us recognize
-                    you on return visits.
+                    We may use cookies, local storage, session storage, and
+                    similar technologies to operate and improve our website.
                   </p>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h4 className="text-white font-semibold mb-2">Necessary Cookies</h4>
-                      <p className="text-gray-400 text-sm mb-2">Required for the website to function:</p>
-                      <ul className="list-disc pl-5 space-y-1 text-gray-400 text-sm">
-                        <li>Authentication / session cookies</li>
-                        <li>CSRF / security tokens</li>
-                        <li>Cart / enrollment state</li>
-                        <li>Language / region preferences</li>
-                      </ul>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h4 className="text-white font-semibold mb-2">Analytics / Performance</h4>
-                      <p className="text-gray-400 text-sm mb-2">Used to improve the service (if enabled):</p>
-                      <ul className="list-disc pl-5 space-y-1 text-gray-400 text-sm">
-                        <li>Page visit tracking</li>
-                        <li>Traffic source analysis</li>
-                        <li>Performance monitoring</li>
-                        <li>A/B testing data</li>
-                      </ul>
-                    </div>
+                    <InfoCard
+                      title="Necessary Technologies"
+                      items={[
+                        'Authentication and session management',
+                        'Security features',
+                        'Website preferences',
+                        'Form and session state',
+                      ]}
+                    />
+
+                    <InfoCard
+                      title="Analytics & Performance"
+                      items={[
+                        'Website traffic analysis',
+                        'Performance monitoring',
+                        'Error monitoring',
+                        'Understanding user interaction',
+                      ]}
+                    />
                   </div>
+
                   <p className="text-gray-400 text-sm">
-                    You can manage or delete cookies through your browser settings. Blocking all cookies may disable
-                    some features of our platform (such as staying signed in).
+                    You can manage or delete cookies through your browser
+                    settings. Disabling certain cookies may affect some
+                    website functionality.
                   </p>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 7 */}
-              <section id="how-used" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">7. How Information Is Used</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>We use the information we collect for the following purposes:</p>
+              <section
+                id="how-used"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={RefreshCw}
+                  title="7. How We Use Information"
+                />
+
+                <ContentBox>
+                  <p>
+                    We may use collected information for the following
+                    purposes:
+                  </p>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[
-                      'Providing course access, enrollment, and learning features',
-                      'Processing payments, invoices, and refunds',
-                      'Sending account, order, and transaction confirmations',
-                      'Delivering course updates, announcements, and support responses',
-                      'Improving course content, platform UX, and teaching methods',
-                      'Preventing fraud, abuse, unauthorized access, and policy violations',
-                      'Complying with legal, tax, and accounting obligations',
-                      'Sending marketing communications (only where legally permitted and with consent when required)',
+                      'Responding to enquiries and contact requests',
+                      'Preparing quotations and proposals',
+                      'Providing web development services',
+                      'Managing client projects',
+                      'Processing payments and maintaining transaction records',
+                      'Issuing invoices and payment confirmations',
+                      'Providing customer support',
+                      'Managing the referral program',
+                      'Processing eligible referral commissions',
+                      'Preventing fraud and unauthorized activity',
+                      'Improving website functionality and user experience',
+                      'Maintaining website security',
+                      'Complying with applicable legal and accounting obligations',
                     ].map((item) => (
-                      <div key={item} className="flex items-start gap-2 bg-black/40 rounded-xl p-3 border border-red-600/10">
+                      <div
+                        key={item}
+                        className="flex items-start gap-2 bg-black/40 rounded-xl p-3 border border-red-600/10"
+                      >
                         <div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0" />
-                        <span className="text-gray-400 text-sm">{item}</span>
+
+                        <span className="text-gray-400 text-sm">
+                          {item}
+                        </span>
                       </div>
                     ))}
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 8 */}
-              <section id="data-sharing" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">8. Data Sharing & Service Providers</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="referral-information"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Users}
+                  title="8. Referral Program Information"
+                />
+
+                <ContentBox>
                   <p>
-                    We do <strong className="text-white">not sell</strong> your personal information to third parties.
-                    We only share information in the limited circumstances described below:
+                    If you participate in our referral program, we may collect
+                    information necessary to manage referrals and commission
+                    payments.
                   </p>
-                  <div className="space-y-3">
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5">Payment Processors</h5>
-                      <p className="text-gray-400 text-sm">
-                        Payment information is shared with our PCI-DSS compliant payment processor(s) for the sole
-                        purpose of completing your transaction, processing refunds, and responding to chargebacks or
-                        payment disputes.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5">Infrastructure & Technology Providers</h5>
-                      <p className="text-gray-400 text-sm">
-                        We rely on trusted providers (such as our database/hosting provider Supabase, email delivery
-                        services, analytics services, and support tools) whose services are necessary to run the
-                        platform. Each provider is contractually required to protect your data.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5">Legal Requirements</h5>
-                      <p className="text-gray-400 text-sm">
-                        We may disclose information if required by law, court order, government request, or to
-                        protect our rights, users, or the public.
-                      </p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                      <h5 className="text-white font-semibold mb-1.5">Business Transfer</h5>
-                      <p className="text-gray-400 text-sm">
-                        In the event of a merger, acquisition, or sale of assets, your information may be transferred
-                        as part of the transaction, subject to the same or equivalent privacy protections.
-                      </p>
-                    </div>
+
+                  <ul>
+                    <li>
+                      Referral partner name.
+                    </li>
+                    <li>
+                      Email address and phone number.
+                    </li>
+                    <li>
+                      Referral partner account information.
+                    </li>
+                    <li>
+                      Referred client's name and contact details.
+                    </li>
+                    <li>
+                      Referral source or referral code.
+                    </li>
+                    <li>
+                      Referral status.
+                    </li>
+                    <li>
+                      Commission amount and payout status.
+                    </li>
+                    <li>
+                      Payment or bank details where required for payout.
+                    </li>
+                  </ul>
+
+                  <p>
+                    Referral information is used to verify referrals,
+                    calculate eligible commissions, prevent duplicate or
+                    fraudulent referrals, and process payouts.
+                  </p>
+
+                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
+                    <p className="text-yellow-400 text-sm font-semibold mb-1">
+                      Referral Privacy
+                    </p>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      Referral partners should only submit personal
+                      information of another person where they have a
+                      legitimate reason and, where required by applicable law,
+                      the appropriate permission or authorization to do so.
+                    </p>
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 9 */}
-              <section id="data-security" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Lock className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">9. Data Security</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="data-sharing"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Shield}
+                  title="9. Data Sharing & Service Providers"
+                />
+
+                <ContentBox>
                   <p>
-                    We take reasonable and appropriate technical and organizational measures to protect the personal
-                    information we process against unauthorized access, alteration, disclosure, or destruction.
+                    We do not sell personal information as a business
+                    activity. We may share information with trusted third
+                    parties when reasonably necessary to provide our services,
+                    process transactions, maintain our website, or comply with
+                    legal obligations.
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>HTTPS / TLS encryption for all traffic between your browser and our servers.</li>
-                    <li>Encrypted storage for sensitive fields in our database.</li>
-                    <li>Hashed and salted passwords (never stored in plain text).</li>
-                    <li>Role-based access controls limiting internal access to personal data.</li>
-                    <li>Regular security reviews and automated vulnerability scanning.</li>
-                  </ul>
-                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
-                    <p className="text-yellow-400 text-sm font-semibold mb-1">No method is 100% secure</p>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      While we work hard to protect your personal information, no method of transmission over the
-                      Internet or method of electronic storage is absolutely secure. We cannot guarantee absolute
-                      security. If you believe your account has been compromised, please contact us immediately.
-                    </p>
-                  </div>
-                </div>
+
+                  <ProviderCard
+                    icon={CreditCard}
+                    title="Payment Providers"
+                    text="Payment-related information may be processed by our payment gateway or payment service provider to complete transactions, refunds, and payment-related requests."
+                  />
+
+                  <ProviderCard
+                    icon={Server}
+                    title="Hosting & Infrastructure Providers"
+                    text="We may use hosting, database, storage, security, and infrastructure providers to operate our website and applications."
+                  />
+
+                  <ProviderCard
+                    icon={Mail}
+                    title="Communication Providers"
+                    text="We may use email, messaging, or communication services to respond to enquiries, provide project updates, and deliver transactional messages."
+                  />
+
+                  <ProviderCard
+                    icon={Globe}
+                    title="Third-Party Services"
+                    text="Projects may use third-party APIs, analytics tools, hosting providers, domain services, or other integrations where required by the project."
+                  />
+
+                  <ProviderCard
+                    icon={GavelIcon}
+                    title="Legal Requirements"
+                    text="Information may be disclosed where required by applicable law, legal process, court order, government request, or to protect our legal rights, users, property, or security."
+                  />
+                </ContentBox>
               </section>
 
               {/* 10 */}
-              <section id="data-retention" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">10. Data Retention</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="data-security"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Lock}
+                  title="10. Data Security"
+                />
+
+                <ContentBox>
                   <p>
-                    We retain your personal information only for as long as reasonably necessary to fulfill the
-                    purposes for which it was collected, including satisfying legal, accounting, or reporting
-                    requirements. General retention guidelines are:
+                    We take reasonable technical and organizational measures
+                    to protect personal information against unauthorized
+                    access, loss, misuse, alteration, or disclosure.
                   </p>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b border-red-600/20">
-                          <th className="text-left py-3 px-4 text-red-500 font-semibold">Data Type</th>
-                          <th className="text-left py-3 px-4 text-red-500 font-semibold">Retention Period</th>
-                        </tr>
-                      </thead>
-                      <tbody className="text-gray-400">
-                        <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white">Account records</td>
-                          <td className="py-3 px-4">While account is active, plus [X] years after deletion request or closure</td>
-                        </tr>
-                        <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white">Enrollment & course progress</td>
-                          <td className="py-3 px-4">While enrolled, plus [X] years after course completion or withdrawal</td>
-                        </tr>
-                        <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white">Payment & invoice records</td>
-                          <td className="py-3 px-4">[X] years from the date of transaction (as required by tax/accounting law)</td>
-                        </tr>
-                        <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white">Support correspondence</td>
-                          <td className="py-3 px-4">[X] years from resolution of the issue</td>
-                        </tr>
-                        <tr>
-                          <td className="py-3 px-4 text-white">Analytics / logs</td>
-                          <td className="py-3 px-4">Up to [X] months / as applicable</td>
-                        </tr>
-                      </tbody>
-                    </table>
+
+                  <ul>
+                    <li>
+                      HTTPS/TLS encryption where supported.
+                    </li>
+                    <li>
+                      Access controls for administrative systems.
+                    </li>
+                    <li>
+                      Authentication controls for accounts.
+                    </li>
+                    <li>
+                      Reasonable security practices for databases and
+                      applications.
+                    </li>
+                    <li>
+                      Limited access to personal information based on
+                      operational requirements.
+                    </li>
+                  </ul>
+
+                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
+                    <p className="text-yellow-400 text-sm font-semibold mb-1">
+                      Important
+                    </p>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      No method of transmission over the Internet or method of
+                      electronic storage is completely secure. Therefore, we
+                      cannot guarantee absolute security of information.
+                    </p>
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 11 */}
-              <section id="user-rights" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <UserCheck className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">11. Your Rights as a User</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+              <section
+                id="data-retention"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Clock}
+                  title="11. Data Retention"
+                />
+
+                <ContentBox>
                   <p>
-                    Depending on your jurisdiction, you may have certain rights regarding your personal information.
-                    These may include:
+                    We retain personal information only for as long as
+                    reasonably necessary for the purposes described in this
+                    Privacy Policy, including providing services, maintaining
+                    records, resolving disputes, preventing fraud, and
+                    satisfying legal, accounting, or regulatory requirements.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      { title: 'Access', desc: 'Receive a copy of the personal data we hold about you.' },
-                      { title: 'Correction', desc: 'Request correction of inaccurate or incomplete data.' },
-                      { title: 'Deletion', desc: 'Request deletion of your data, subject to legal exceptions.' },
-                      { title: 'Restriction', desc: 'Request restriction of processing in certain cases.' },
-                      { title: 'Data Portability', desc: 'Receive your data in a structured, machine-readable format.' },
-                      { title: 'Objection', desc: 'Object to certain kinds of processing (e.g., direct marketing).' },
-                      { title: 'Withdraw Consent', desc: 'Withdraw consent where processing is based on consent.' },
-                      { title: 'Lodge Complaint', desc: 'File a complaint with your local data protection authority.' },
-                    ].map((r) => (
-                      <div key={r.title} className="bg-black/40 rounded-xl p-4 border border-red-600/10">
-                        <h5 className="text-white font-semibold mb-1 text-sm">{r.title}</h5>
-                        <p className="text-gray-400 text-sm">{r.desc}</p>
-                      </div>
-                    ))}
+
+                  <div className="space-y-4">
+                    <RetentionCard
+                      title="Client & Contact Information"
+                      text="Generally retained while required for communication, service delivery, support, or legitimate business records."
+                    />
+
+                    <RetentionCard
+                      title="Project Information"
+                      text="May be retained for the duration of the project and for a reasonable period afterwards for support, maintenance, records, or dispute resolution."
+                    />
+
+                    <RetentionCard
+                      title="Payment & Invoice Records"
+                      text="May be retained for the period required for accounting, taxation, legal, fraud prevention, and business record purposes."
+                    />
+
+                    <RetentionCard
+                      title="Referral Records"
+                      text="May be retained for referral verification, commission processing, accounting, fraud prevention, and dispute resolution."
+                    />
+
+                    <RetentionCard
+                      title="Website Technical Logs"
+                      text="May be retained for a reasonable period depending on security, operational, and technical requirements."
+                    />
                   </div>
-                  <p className="text-gray-400 text-sm">
-                    To exercise any of these rights, please contact us using the details in the Contact section below.
-                    We will respond to legitimate requests within the time period required by applicable law.
-                  </p>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 12 */}
-              <section id="contact" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">12. Contact Information</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8">
-                  <p className="text-gray-400 mb-6 leading-relaxed">
-                    If you have questions, concerns, or requests related to this Privacy Policy or our handling of
-                    your personal information, please contact our Data Protection / Privacy team:
+              <section
+                id="your-rights"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={UserCheck}
+                  title="12. Your Privacy Rights"
+                />
+
+                <ContentBox>
+                  <p>
+                    Depending on applicable law and your circumstances, you
+                    may have rights regarding your personal information.
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Mail className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Email</h5>
-                      <p className="text-gray-400 text-sm break-all">{BUSINESS.email}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Phone className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Phone</h5>
-                      <p className="text-gray-400 text-sm">{BUSINESS.phone}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <MapPin className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Address</h5>
-                      <p className="text-gray-400 text-sm">{BUSINESS.address}</p>
-                    </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      {
+                        title: 'Access',
+                        desc: 'Request access to personal information we hold about you.',
+                      },
+                      {
+                        title: 'Correction',
+                        desc: 'Request correction of inaccurate or incomplete information.',
+                      },
+                      {
+                        title: 'Deletion',
+                        desc: 'Request deletion of information where legally applicable.',
+                      },
+                      {
+                        title: 'Withdrawal of Consent',
+                        desc: 'Withdraw consent where processing is based on consent.',
+                      },
+                      {
+                        title: 'Marketing Preferences',
+                        desc: 'Opt out of certain marketing communications.',
+                      },
+                      {
+                        title: 'Information Requests',
+                        desc: 'Ask questions about how your information is processed.',
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.title}
+                        className="bg-black/40 rounded-xl p-4 border border-red-600/10"
+                      >
+                        <h5 className="text-white font-semibold mb-1 text-sm">
+                          {item.title}
+                        </h5>
+
+                        <p className="text-gray-400 text-sm">
+                          {item.desc}
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="mt-6 bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <h5 className="text-white font-semibold mb-2">Business Identity</h5>
-                    <p className="text-gray-400 text-sm">
-                      <strong className="text-white">{BUSINESS.name}</strong><br />
-                      Website: <span className="text-red-400">{BUSINESS.website}</span>
-                    </p>
-                  </div>
-                </div>
+
+                  <p className="text-gray-400 text-sm">
+                    To make a privacy request, contact us using the details
+                    provided below. We may need to verify your identity before
+                    processing certain requests.
+                  </p>
+
+                  <p className="text-gray-400 text-sm">
+                    Some requests may be subject to legal, contractual,
+                    security, accounting, or other applicable limitations.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 13 */}
-              <section id="policy-updates" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">13. Policy Updates</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+              <section
+                id="contact"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={Mail}
+                  title="13. Contact Information"
+                />
+
+                <ContentBox>
                   <p>
-                    We may update this Privacy Policy from time to time to reflect changes in our practices, legal
-                    requirements, or the services we offer.
+                    If you have questions, concerns, or requests regarding
+                    this Privacy Policy or our handling of your information,
+                    please contact us.
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>When we make changes, we will update the "Last updated" date at the top of this page.</li>
-                    <li>For material changes, we will provide reasonable notice — for example, via email to your registered address or a prominent notice on our website — before the changes take effect.</li>
-                    <li>Your continued use of our services after the updated policy takes effect constitutes your acceptance of the revised policy.</li>
-                    <li>We encourage you to review this page periodically for the latest information on our privacy practices.</li>
-                  </ul>
-                </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+
+                    {/* Email */}
+                    <a
+                      href={`mailto:${BUSINESS.email}`}
+                      className="bg-black/40 rounded-xl p-5 border border-red-600/10 hover:border-red-500/40 transition-colors"
+                    >
+                      <Mail className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Email
+                      </h5>
+
+                      <p className="text-gray-400 text-sm break-all">
+                        {BUSINESS.email}
+                      </p>
+                    </a>
+
+                    {/* Phone */}
+                    <a
+                      href={`tel:${BUSINESS.phone}`}
+                      className="bg-black/40 rounded-xl p-5 border border-red-600/10 hover:border-red-500/40 transition-colors"
+                    >
+                      <Phone className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Phone
+                      </h5>
+
+                      <p className="text-gray-400 text-sm">
+                        {BUSINESS.phone}
+                      </p>
+                    </a>
+
+                    {/* Address */}
+                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+                      <MapPin className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Address
+                      </h5>
+
+                      <p className="text-gray-400 text-sm leading-relaxed">
+                        {BUSINESS.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 bg-black/40 rounded-xl p-5 border border-red-600/10">
+                    <h5 className="text-white font-semibold mb-2">
+                      Business Identity
+                    </h5>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      <strong className="text-white">
+                        {BUSINESS.name}
+                      </strong>
+                      <br />
+
+                      Website:{' '}
+                      <span className="text-red-400">
+                        {BUSINESS.website}
+                      </span>
+                      <br />
+
+                      Email:{' '}
+                      <span className="text-red-400">
+                        {BUSINESS.email}
+                      </span>
+                    </p>
+                  </div>
+                </ContentBox>
               </section>
 
-              {/* Footer CTA */}
+              {/* 14 */}
+              <section
+                id="policy-updates"
+                className="scroll-mt-28"
+              >
+                <SectionHeader
+                  icon={RefreshCw}
+                  title="14. Policy Updates"
+                />
+
+                <ContentBox>
+                  <p>
+                    We may update this Privacy Policy from time to time to
+                    reflect changes in our services, website, business
+                    practices, technology, or applicable legal requirements.
+                  </p>
+
+                  <ul>
+                    <li>
+                      The "Last updated" date will be updated when this policy
+                      changes.
+                    </li>
+                    <li>
+                      Material changes may be communicated through the website
+                      or other appropriate communication channels where
+                      necessary.
+                    </li>
+                    <li>
+                      We encourage you to review this page periodically.
+                    </li>
+                  </ul>
+
+                  <p>
+                    The updated Privacy Policy will become effective when
+                    published on this page unless otherwise stated.
+                  </p>
+                </ContentBox>
+              </section>
+
+              {/* Final CTA */}
               <div className="card-gradient rounded-2xl p-6 md:p-8 text-center">
-                <p className="text-gray-400 text-sm mb-4">
-                  Have questions about our privacy practices? Contact our support team.
+                <div className="w-12 h-12 mx-auto rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center mb-4">
+                  <Shield className="w-6 h-6 text-red-500" />
+                </div>
+
+                <h3 className="font-display text-xl md:text-2xl text-white mb-3">
+                  Questions About Your Privacy?
+                </h3>
+
+                <p className="text-gray-400 text-sm mb-5 max-w-xl mx-auto">
+                  If you have any questions about how we collect or use
+                  information, please contact us.
                 </p>
+
+                <div className="flex flex-wrap justify-center gap-3">
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="btn-primary px-6 py-3 rounded-lg inline-flex items-center gap-2"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Email Us
+                  </a>
+
+                  <Link
+                    to="/contact"
+                    className="px-6 py-3 rounded-lg inline-flex items-center gap-2 border border-white/10 bg-white/5 hover:bg-white/10 text-white transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                    Contact Page
+                  </Link>
+                </div>
+              </div>
+
+              {/* Legal Links */}
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 pt-6 border-t border-white/10">
+                <Link
+                  to="/terms-and-conditions"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Terms & Conditions
+                </Link>
+
+                <Link
+                  to="/refund-cancellation"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Refund & Cancellation
+                </Link>
+
                 <Link
                   to="/contact"
-                  className="btn-primary px-6 py-3 rounded-lg inline-flex items-center gap-2"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
-                  Contact Support
+                  Contact Us
                 </Link>
+
+                <Link
+                  to="/"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Home
+                </Link>
+              </div>
+
+              <div className="text-center text-sm text-gray-600 pt-2">
+                © {new Date().getFullYear()} {BUSINESS.name}. All rights
+                reserved.
               </div>
             </div>
           </div>
@@ -556,4 +1061,124 @@ export default function PrivacyPolicy() {
       </section>
     </div>
   );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reusable Components                                                        */
+/* -------------------------------------------------------------------------- */
+
+function SectionHeader({
+  icon: Icon,
+  title,
+}: {
+  icon: React.ElementType;
+  title: string;
+}) {
+  return (
+    <div className="flex items-center gap-3 mb-5">
+      <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
+        <Icon className="w-5 h-5 text-red-500" />
+      </div>
+
+      <h2 className="font-display text-2xl md:text-3xl text-white">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function ContentBox({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+      {children}
+    </div>
+  );
+}
+
+function InfoCard({
+  title,
+  items,
+}: {
+  title: string;
+  items: string[];
+}) {
+  return (
+    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+      <h4 className="text-white font-semibold mb-3">
+        {title}
+      </h4>
+
+      <ul className="list-disc pl-5 space-y-1.5 text-gray-400 text-sm">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ProviderCard({
+  icon: Icon,
+  title,
+  text,
+}: {
+  icon: React.ElementType;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+      <div className="flex items-start gap-4">
+        <div className="w-10 h-10 shrink-0 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
+          <Icon className="w-5 h-5 text-red-500" />
+        </div>
+
+        <div>
+          <h5 className="text-white font-semibold mb-1.5">
+            {title}
+          </h5>
+
+          <p className="text-gray-400 text-sm leading-relaxed">
+            {text}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RetentionCard({
+  title,
+  text,
+}: {
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="flex items-start gap-3 bg-black/40 rounded-xl p-4 border border-red-600/10">
+      <CheckCircle className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />
+
+      <div>
+        <h5 className="text-white font-semibold text-sm mb-1">
+          {title}
+        </h5>
+
+        <p className="text-gray-400 text-sm leading-relaxed">
+          {text}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function GavelIcon({
+  className,
+}: {
+  className?: string;
+}) {
+  return <Gavel className={className} />;
 }

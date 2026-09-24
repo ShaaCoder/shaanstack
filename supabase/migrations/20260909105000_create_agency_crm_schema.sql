@@ -1,7 +1,7 @@
 /*
 # Agency CRM Schema
 
-Creates the full database schema for a web agency platform with CRM functionality.
+Creates the full database schema for a webagency platform with CRM functionality.
 
 ## Tables
 

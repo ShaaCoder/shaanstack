@@ -1,38 +1,111 @@
 import { Link } from 'react-router-dom';
 import {
-  RotateCcw, Shield, Mail, Phone, MapPin, Clock, ChevronRight, CreditCard,
-  XCircle, AlertTriangle, RefreshCw, FileSearch, FileText, Ban, HelpCircle,
-  ArrowLeftRight, CheckCircle, Copy, Hash, Receipt, Calendar, DollarSign,
+  RotateCcw,
+  Shield,
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  ChevronRight,
+  CreditCard,
+  XCircle,
+  AlertTriangle,
+  RefreshCw,
+  FileSearch,
+  FileText,
+  Ban,
+  HelpCircle,
+  ArrowLeftRight,
+  CheckCircle,
+  Copy,
+  Hash,
+  Receipt,
+  Calendar,
+  DollarSign,
+  Briefcase,
+  Handshake,
 } from 'lucide-react';
 
 const BUSINESS = {
-  name: '[Your Academy Name]',
-  email: 'support@[your-academy-domain].com',
-  refundEmail: 'refunds@[your-academy-domain].com',
-  phone: '[+XX XXX XXX XXXX]',
-  address: '[Street Address], [City], [State/Region], [Postal Code], [Country]',
-  website: '[your-academy-domain].com',
-  effectiveDate: '[Month Day, Year]',
-  lastUpdated: '[Month Day, Year]',
-  refundWindowDays: '[7]',
-  courseProgressLimit: '[≤ 25%]',
-  refundProcessingDays: '[5-10]',
-  bankRefundDays: '[3-7]',
-  supportDays: '[Monday to Friday (excluding public holidays)]',
-  supportHours: '[9:00 AM - 6:00 PM]',
-  supportTimezone: '[Your Local Timezone]',
+  name: 'Shantanu Bhora',
+  email: 'newstack8810@gmail.com',
+  phone: '8810524651',
+  address:
+    'A-309, 2nd Floor, Landmark Vijay Vihar Petrol Pump & Mount Abu Junior School, Sector-4, Rohini, Delhi-85, India',
+  website: 'shantanubhora.in',
+  effectiveDate: 'September 25, 2026',
+  lastUpdated: 'September 25, 2026',
+
+  /*
+   * These values are intentionally written as general business terms
+   * instead of course-specific refund rules.
+   */
+  refundRequestPeriod: '7',
+  reviewPeriod: '3-5',
+  refundProcessingPeriod: '5-10',
+  bankProcessingPeriod: '3-7',
+
+  supportDays: 'Monday to Saturday',
+  supportHours: '10:00 AM - 7:00 PM',
+  supportTimezone: 'IST',
 };
 
 const toc = [
-  { id: 'course-cancellation', label: 'Course Cancellation Rules', icon: XCircle },
-  { id: 'refund-eligibility', label: 'Refund Eligibility', icon: Shield },
-  { id: 'non-refundable', label: 'Non-Refundable Situations', icon: Ban },
-  { id: 'failed-payment', label: 'Failed Payment (Money Debited)', icon: AlertTriangle },
-  { id: 'duplicate-payment', label: 'Duplicate Payment', icon: Copy },
-  { id: 'process', label: 'Refund Initiation Process', icon: RefreshCw },
-  { id: 'timeline', label: 'Expected Processing Time', icon: Clock },
-  { id: 'contact-support', label: 'Contacting Support', icon: Mail },
-  { id: 'required-details', label: 'Required Transaction Details', icon: FileSearch },
+  {
+    id: 'scope',
+    label: 'Scope of This Policy',
+    icon: Briefcase,
+  },
+  {
+    id: 'cancellation',
+    label: 'Project Cancellation',
+    icon: XCircle,
+  },
+  {
+    id: 'refund-eligibility',
+    label: 'Refund Eligibility',
+    icon: Shield,
+  },
+  {
+    id: 'non-refundable',
+    label: 'Non-Refundable Situations',
+    icon: Ban,
+  },
+  {
+    id: 'failed-payment',
+    label: 'Failed Payment',
+    icon: AlertTriangle,
+  },
+  {
+    id: 'duplicate-payment',
+    label: 'Duplicate Payment',
+    icon: Copy,
+  },
+  {
+    id: 'process',
+    label: 'Refund Process',
+    icon: RefreshCw,
+  },
+  {
+    id: 'timeline',
+    label: 'Processing Timeline',
+    icon: Clock,
+  },
+  {
+    id: 'referral',
+    label: 'Referral Commission',
+    icon: Handshake,
+  },
+  {
+    id: 'contact-support',
+    label: 'Contact Support',
+    icon: Mail,
+  },
+  {
+    id: 'required-details',
+    label: 'Required Transaction Details',
+    icon: FileSearch,
+  },
 ];
 
 export default function RefundCancellation() {
@@ -45,41 +118,60 @@ export default function RefundCancellation() {
             <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center">
               <RotateCcw className="w-6 h-6 text-red-500" />
             </div>
+
             <p className="text-red-500 font-semibold text-sm uppercase tracking-[0.2em]">
-              Payments &amp; Courses
+              Payments & Services
             </p>
           </div>
+
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-5">
-            Refund &amp; <span className="text-red-500 text-glow-red">Cancellation</span> Policy
+            Refund &{' '}
+            <span className="text-red-500 text-glow-red">
+              Cancellation
+            </span>{' '}
+            Policy
           </h1>
+
           <p className="text-gray-400 text-base md:text-lg leading-relaxed max-w-3xl">
-            This policy describes how <strong className="text-white">{BUSINESS.name}</strong> ("the Academy",
-            "we", "us", "our") handles course cancellations, refunds, failed payments, duplicate charges,
-            and refund requests for courses purchased through our platform. It applies to all paid courses
-            and paid services offered by the Academy.
+            This Refund & Cancellation Policy explains how{' '}
+            <strong className="text-white">
+              {BUSINESS.name}
+            </strong>{' '}
+            handles cancellations, refunds, payment issues, duplicate
+            transactions, and referral commission adjustments related to our
+            web development and digital services.
           </p>
-          <div className="mt-8 bg-red-900/10 border border-red-600/30 rounded-2xl p-5 space-y-2">
+
+          <div className="mt-8 bg-red-900/10 border border-red-600/30 rounded-2xl p-5">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+
               <div className="text-gray-300 text-sm leading-relaxed">
-                <p className="mb-1">
-                  <strong className="text-white">Important:</strong> This policy is issued and administered
-                  solely by {BUSINESS.name}. The Academy is responsible for all customer-facing refund and
-                  cancellation decisions.
+                <p className="mb-2">
+                  <strong className="text-white">
+                    Important:
+                  </strong>{' '}
+                  Refund eligibility depends on the stage of the project,
+                  services already delivered, third-party costs, payment
+                  status, and the specific terms agreed with the client.
                 </p>
+
                 <p>
-                  Our payment service provider(s) process transactions on our behalf, but their involvement
-                  does not make them responsible for our refund policy or for decisions regarding your
-                  refund eligibility. All refund questions should be directed to our support team.
+                  This policy applies to payments made directly to{' '}
+                  {BUSINESS.name} for web development and related services.
+                  Payment service providers only process transactions on our
+                  behalf and do not determine our refund eligibility.
                 </p>
               </div>
             </div>
           </div>
+
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-500">
             <span className="flex items-center gap-2">
               <Clock className="w-4 h-4" />
               Effective: {BUSINESS.effectiveDate}
             </span>
+
             <span className="flex items-center gap-2">
               <RefreshCw className="w-4 h-4" />
               Last updated: {BUSINESS.lastUpdated}
@@ -88,19 +180,22 @@ export default function RefundCancellation() {
         </div>
       </section>
 
-      {/* Content + TOC */}
+      {/* Content */}
       <section className="py-16 md:py-20 bg-black">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 lg:gap-14 items-start">
-            {/* Sidebar TOC */}
+
+            {/* Sidebar */}
             <aside className="lg:sticky lg:top-28">
               <div className="card-gradient rounded-2xl p-5">
                 <h4 className="font-display text-white text-sm uppercase tracking-wider mb-4">
                   Table of Contents
                 </h4>
+
                 <ul className="space-y-1">
                   {toc.map((item) => {
                     const Icon = item.icon;
+
                     return (
                       <li key={item.id}>
                         <a
@@ -108,7 +203,9 @@ export default function RefundCancellation() {
                           className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-red-600/10 transition-colors"
                         >
                           <Icon className="w-3.5 h-3.5 text-red-500 shrink-0" />
+
                           <span>{item.label}</span>
+
                           <ChevronRight className="w-3 h-3 ml-auto opacity-50" />
                         </a>
                       </li>
@@ -116,499 +213,850 @@ export default function RefundCancellation() {
                   })}
                 </ul>
               </div>
+
+              {/* Quick Summary */}
               <div className="mt-4 card-gradient rounded-2xl p-5">
                 <h5 className="font-display text-white text-sm uppercase tracking-wider mb-3">
                   Quick Summary
                 </h5>
-                <ul className="space-y-2 text-sm text-gray-400">
+
+                <ul className="space-y-3 text-sm text-gray-400">
                   <li className="flex items-start gap-2">
                     <Calendar className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                    <span>Cooling-off: {BUSINESS.refundWindowDays} days from enrollment</span>
+                    <span>
+                      Refund requests should generally be raised within{' '}
+                      {BUSINESS.refundRequestPeriod} days where applicable.
+                    </span>
                   </li>
+
                   <li className="flex items-start gap-2">
-                    <FileText className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                    <span>Progress limit: {BUSINESS.courseProgressLimit} of course content</span>
+                    <Briefcase className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                    <span>
+                      Completed or delivered work may not be refundable.
+                    </span>
                   </li>
+
                   <li className="flex items-start gap-2">
                     <Clock className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                    <span>Processing: {BUSINESS.refundProcessingDays} business days</span>
+                    <span>
+                      Refund review generally takes {BUSINESS.reviewPeriod}{' '}
+                      business days.
+                    </span>
                   </li>
+
                   <li className="flex items-start gap-2">
                     <DollarSign className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                    <span>Refunded to original payment method only</span>
+                    <span>
+                      Approved refunds are normally returned to the original
+                      payment method.
+                    </span>
                   </li>
                 </ul>
               </div>
             </aside>
 
-            {/* Main content */}
+            {/* Main Content */}
             <div className="space-y-12">
-              {/* Section 0 — Separation note */}
+
+              {/* Introduction */}
               <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4">
-                <h3 className="font-display text-xl text-white">Two separate areas</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <BookIcon />
-                    <h4 className="text-white font-semibold mb-1.5 mt-3">Educational Course Terms</h4>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      Rules about canceling or withdrawing from an enrolled course — including the
-                      cooling-off window, course-progress limits, and situations where a refund is
-                      not available for course-consumption reasons.
-                    </p>
-                  </div>
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <CreditCard className="w-6 h-6 text-red-500" />
-                    <h4 className="text-white font-semibold mb-1.5 mt-3">Payment &amp; Refund Terms</h4>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      Rules about how refunds are processed when money has been paid — including
-                      failed transactions where money was debited, duplicate charges, refund
-                      initiation steps, timelines, and what details you need to provide to support.
-                    </p>
-                  </div>
-                </div>
+                <h3 className="font-display text-xl text-white">
+                  About This Policy
+                </h3>
+
+                <p className="text-gray-300 leading-relaxed">
+                  {BUSINESS.name} provides web development and related digital
+                  services. Because these services involve development time,
+                  project planning, design, coding, third-party services, and
+                  other work performed specifically for a client, cancellation
+                  and refund terms can differ from those applicable to ordinary
+                  physical products.
+                </p>
+
+                <p className="text-gray-400 leading-relaxed">
+                  The purpose of this policy is to explain the general rules
+                  applicable to cancellations, refunds, payment errors, and
+                  referral commission adjustments.
+                </p>
               </div>
 
               {/* 1 */}
-              <section id="course-cancellation" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <XCircle className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">1. Course Cancellation Rules</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+              <section id="scope" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Briefcase}
+                  title="1. Scope of This Policy"
+                />
+
+                <ContentBox>
                   <p>
-                    "Cancellation" means you voluntarily cancel your enrollment in a course before
-                    completing it. The cancellation rules below determine whether you may be eligible
-                    for a refund (see Section 2) or whether a cancellation results in no refund.
+                    This policy applies to payments made for services provided
+                    through {BUSINESS.website}, including:
                   </p>
 
-                  <h4 className="text-white font-semibold mt-2">1.1 Self-paced / On-demand courses</h4>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>You may cancel your enrollment in a self-paced on-demand course at any time from your account dashboard or by contacting support.</li>
-                    <li>Whether cancellation results in a refund depends on the Refund Eligibility criteria in Section 2.</li>
-                    <li>After cancellation (whether refunded or not), access to the course content and any course-specific community features will be revoked.</li>
+                  <ul>
+                    <li>
+                      Website design and development.
+                    </li>
+
+                    <li>
+                      Business websites.
+                    </li>
+
+                    <li>
+                      Landing pages.
+                    </li>
+
+                    <li>
+                      E-commerce websites.
+                    </li>
+
+                    <li>
+                      Web applications.
+                    </li>
+
+                    <li>
+                      Frontend and backend development.
+                    </li>
+
+                    <li>
+                      Website maintenance and updates.
+                    </li>
+
+                    <li>
+                      Database and API integration.
+                    </li>
+
+                    <li>
+                      Payment gateway integration.
+                    </li>
+
+                    <li>
+                      Hosting and deployment assistance.
+                    </li>
+
+                    <li>
+                      Other digital services agreed with the client.
+                    </li>
                   </ul>
 
-                  <h4 className="text-white font-semibold mt-4">1.2 Live / Cohort-based / Scheduled courses</h4>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>If you cancel <strong className="text-white">before</strong> the first live class, the standard refund eligibility in Section 2 applies.</li>
-                    <li>If you cancel <strong className="text-white">after</strong> the first live class or after accessing downloadable pre-recorded materials released for the batch, refund eligibility may be reduced or declined on a pro-rata basis depending on how many sessions have already been delivered and accessed.</li>
-                    <li>Transfer from one batch to another is at the Academy's sole discretion and is not guaranteed. A transfer is not a refund.</li>
-                  </ul>
-
-                  <h4 className="text-white font-semibold mt-4">1.3 Cancellation by the Academy</h4>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>If the Academy must cancel a scheduled course or batch due to insufficient enrollment, instructor unavailability, or other unforeseen reasons, we will offer you the choice of (a) a full refund of fees paid, or (b) enrollment in the next available batch, or (c) an equivalent alternative course of comparable value.</li>
-                    <li>If a course is permanently withdrawn before the access period promised on the course page, we will offer a pro-rata refund or equivalent alternative content.</li>
-                  </ul>
-                </div>
+                  <p>
+                    The specific quotation, proposal, invoice, project
+                    agreement, or written communication may contain additional
+                    terms applicable to a particular project.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 2 */}
-              <section id="refund-eligibility" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">2. Refund Eligibility</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
-                    <p className="text-yellow-400 text-sm font-semibold mb-1 flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4" /> Not all cancellations result in a refund
-                    </p>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Refunds are <strong className="text-white">not automatic, not guaranteed, and not an entitlement</strong>.
-                      Each refund request is evaluated by the Academy against the criteria below. Approval or
-                      denial of a refund request is a decision made solely by the Academy in good faith.
-                    </p>
-                  </div>
+              <section id="cancellation" className="scroll-mt-28">
+                <SectionHeader
+                  icon={XCircle}
+                  title="2. Project Cancellation"
+                />
 
-                  <h4 className="text-white font-semibold mt-2">2.1 Cooling-off period — general eligibility</h4>
+                <ContentBox>
                   <p>
-                    A refund request may be considered if <strong className="text-white">all</strong> of the
-                    following conditions are met at the time the request is submitted to support:
+                    A client may request cancellation of a project by
+                    contacting us through the official contact details
+                    provided on this website.
                   </p>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>The request is submitted within <strong className="text-white">{BUSINESS.refundWindowDays} calendar days</strong> from the date of confirmed enrollment / successful payment.</li>
-                    <li>You have consumed <strong className="text-white">{BUSINESS.courseProgressLimit}</strong> or less of the total course content (measured by lessons completed, videos viewed, and assessments submitted).</li>
-                    <li>You have not downloaded, copied, redistributed, or shared course materials with any third party.</li>
-                    <li>You have not been issued a certificate or completed the course (even partially where certificates are issued for partial milestones).</li>
-                    <li>Your account is in good standing and is not suspended or restricted for any Terms of Service violation.</li>
-                  </ul>
 
-                  <h4 className="text-white font-semibold mt-4">2.2 How refund amount is calculated</h4>
-                  <ul className="list-disc pl-6 space-y-2 text-gray-400">
-                    <li>If you are fully eligible under Section 2.1, the refund amount will be the actual course fee paid, <em>excluding</em> any payment-processing charges, bank charges, foreign-exchange losses, or taxes that are not recoverable by the Academy from its service providers.</li>
-                    <li>If your request is received after the cooling-off period but before significant progress, the Academy may, at its sole discretion, offer a partial pro-rata refund based on the portion of course content already consumed, value delivered, and administrative costs incurred.</li>
-                    <li>Where a discount, coupon, or scholarship was applied, the refund amount is calculated on the net amount actually paid — not on the original list price.</li>
-                  </ul>
-                </div>
+                  <h4 className="text-white font-semibold">
+                    Before development begins
+                  </h4>
+
+                  <p>
+                    If the client requests cancellation before development
+                    work has started, the refund will be considered based on
+                    whether any work, planning, design, research, third-party
+                    purchases, or other project-related expenses have already
+                    been incurred.
+                  </p>
+
+                  <h4 className="text-white font-semibold">
+                    After development begins
+                  </h4>
+
+                  <p>
+                    Once development, design, research, configuration,
+                    integration, or other project work has started, the amount
+                    already paid may be used to cover work performed and costs
+                    incurred.
+                  </p>
+
+                  <p>
+                    Any refundable amount will therefore depend on the
+                    completed work, project stage, expenses, and specific
+                    agreement between the client and {BUSINESS.name}.
+                  </p>
+
+                  <h4 className="text-white font-semibold">
+                    After delivery or deployment
+                  </h4>
+
+                  <p>
+                    Payments relating to work that has already been delivered,
+                    approved, deployed, or substantially completed are
+                    generally not refundable unless otherwise agreed in
+                    writing.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 3 */}
-              <section id="non-refundable" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Ban className="w-5 h-5 text-red-500" />
+              <section id="refund-eligibility" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Shield}
+                  title="3. Refund Eligibility"
+                />
+
+                <ContentBox>
+                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
+                    <p className="text-yellow-400 text-sm font-semibold mb-1 flex items-center gap-2">
+                      <HelpCircle className="w-4 h-4" />
+                      Refunds are not automatic
+                    </p>
+
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      A payment does not automatically become refundable merely
+                      because a client requests cancellation. Each request is
+                      reviewed based on the project status, work completed,
+                      payment terms, and applicable agreement.
+                    </p>
                   </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">3. Non-Refundable Situations</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-3 text-gray-300 leading-relaxed">
-                  <p>A refund will <strong className="text-white">not</strong> be approved in any of the following situations:</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      `Request submitted more than ${BUSINESS.refundWindowDays} days after enrollment, unless the Academy agrees otherwise in writing.`,
-                      `More than ${BUSINESS.courseProgressLimit} of the course has been completed, lessons accessed, videos watched, or assignments submitted.`,
-                      'A certificate, badge, or completion credential has already been issued for the course or any milestone of it.',
-                      'You have been found sharing, distributing, leaking, selling, or publicly posting any course materials (paid or unpaid).',
-                      'Your account was suspended or terminated due to a violation of our Terms and Conditions, academic integrity policy, or community guidelines.',
-                      'You purchased the course during a special "non-refundable" / "final sale" / "early bird" promotion where non-refundable status was clearly stated on the checkout page before payment.',
-                      'You are requesting a refund because you changed your mind after substantially participating in the course.',
-                      'You purchased a course through an unauthorized reseller, discount marketplace, or third party (instead of directly through our official platform or authorized partners).',
-                      'The refund request is due to a mismatch between your expectations and the actual course curriculum, where the curriculum was accurately described on the course sales page before purchase.',
-                      'You have already received a refund for the same course or transaction, or are requesting a refund in combination with a disputed chargeback filed directly with your bank or payment provider.',
-                    ].map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2 bg-black/40 rounded-xl p-3.5 border border-red-600/10">
-                        <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                        <span className="text-gray-400 text-sm leading-relaxed">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+
+                  <p>
+                    A refund may be considered where one or more of the
+                    following circumstances apply:
+                  </p>
+
+                  <ul>
+                    <li>
+                      The payment was made but the agreed service could not be
+                      started due to an issue attributable to us.
+                    </li>
+
+                    <li>
+                      A payment was collected in error.
+                    </li>
+
+                    <li>
+                      A duplicate payment was successfully confirmed.
+                    </li>
+
+                    <li>
+                      The project was cancelled by {BUSINESS.name} before
+                      meaningful work commenced.
+                    </li>
+
+                    <li>
+                      A specific written agreement provides for a refund.
+                    </li>
+                  </ul>
+
+                  <p>
+                    Where development work has already been completed, the
+                    refundable amount may be reduced to account for work
+                    already performed and non-recoverable expenses.
+                  </p>
+                </ContentBox>
               </section>
 
               {/* 4 */}
-              <section id="failed-payment" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <AlertTriangle className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">4. Failed Payment Where Money Is Debited</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+              <section id="non-refundable" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Ban}
+                  title="4. Non-Refundable Situations"
+                />
+
+                <ContentBox>
                   <p>
-                    In rare cases, your bank or card issuer may debit money from your account even though
-                    our payment status page shows the payment as failed, pending, or not confirmed.
-                    This typically happens because of a hold placed by your bank or a late callback from
-                    the payment network.
+                    Subject to applicable law and any specific written
+                    agreement, a refund may not be available in situations
+                    including:
                   </p>
-                  <h4 className="text-white font-semibold">What to do if money is debited but the platform shows "failed" or "not enrolled":</h4>
-                  <ol className="list-decimal pl-6 space-y-2 text-gray-400">
-                    <li>Wait up to <strong className="text-white">[48]</strong> hours — many bank holds auto-reverse and the transaction either (a) succeeds and completes enrollment, or (b) the hold is released back to your account automatically by your bank.</li>
-                    <li>If the money is still debited and enrollment is not confirmed after <strong className="text-white">[48]</strong> hours, contact our refund/support team immediately using the channels in Section 8. Include the required transaction details listed in Section 9.</li>
-                    <li>Our team will cross-check the transaction with our payment service provider's records and your account.</li>
-                    <li><strong className="text-white">Possible outcomes:</strong>
-                      <ul className="list-disc pl-6 mt-1.5 space-y-1.5">
-                        <li>If we confirm the payment was received but not applied to your account due to a technical issue, we will complete your enrollment within [24] hours.</li>
-                        <li>If no valid payment was received by us and the charge is still held by your bank, we will provide you with the payment-provider reference you need to expedite auto-reversal with your bank.</li>
-                        <li>If we confirmed receipt of funds and cannot complete enrollment for any reason, we will initiate a full refund to the original payment method within the processing timeline in Section 7.</li>
-                      </ul>
-                    </li>
-                  </ol>
-                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
-                    <p className="text-yellow-400 text-sm font-semibold mb-1">Before raising a chargeback</p>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Please <strong className="text-white">always</strong> contact our support team first.
-                      Chargebacks can delay resolution significantly, while contacting us directly usually
-                      resolves failed-but-debited cases much faster. Raising a chargeback without first
-                      contacting us may result in temporary suspension of your account pending resolution.
-                    </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      'The requested work has already been completed or substantially completed.',
+                      'The website or agreed deliverables have already been delivered or deployed.',
+                      'The client has approved the completed design, feature, milestone, or deliverable.',
+                      'The payment covers development work, research, configuration, or other work already performed.',
+                      'Third-party expenses have already been incurred on behalf of the client.',
+                      'The client changes their mind after development has substantially started.',
+                      'The client delays the project or fails to provide required content, approvals, credentials, or information.',
+                      'The requested refund relates to additional work that was already completed at the client’s request.',
+                      'The issue is caused by a third-party service such as hosting, domain provider, API provider, or payment provider.',
+                      'The client violates the applicable Terms & Conditions or project agreement.',
+                    ].map((item, index) => (
+                      <div
+                        key={index}
+                        className="flex items-start gap-2 bg-black/40 rounded-xl p-3.5 border border-red-600/10"
+                      >
+                        <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+
+                        <span className="text-gray-400 text-sm leading-relaxed">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 5 */}
-              <section id="duplicate-payment" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Copy className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">5. Duplicate Payment</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+              <section id="failed-payment" className="scroll-mt-28">
+                <SectionHeader
+                  icon={AlertTriangle}
+                  title="5. Failed Payment Where Money Is Debited"
+                />
+
+                <ContentBox>
                   <p>
-                    If you were charged more than once for the same course enrollment (because the
-                    checkout page was submitted twice, the payment retried automatically, or due to
-                    a payment-processor error), please follow the process below:
+                    In some cases, a bank or payment provider may debit or
+                    temporarily hold an amount even though our website shows
+                    the payment as failed, pending, or not confirmed.
                   </p>
-                  <ol className="list-decimal pl-6 space-y-2 text-gray-400">
-                    <li>Do NOT submit any further payment attempts. Stop and verify your account order history and your bank / card statement.</li>
-                    <li>Contact our support team (Section 8) as soon as possible and provide <em>both</em> transaction IDs / references (the original and the duplicate) plus the other details listed in Section 9.</li>
-                    <li>Our team will compare our records with our payment service provider to confirm the duplicate charge.</li>
-                    <li>Once confirmed, we will initiate a full refund of the duplicate amount to the original payment method. Only one enrollment is created per course purchase; the duplicate amount will be refunded — not converted to another course or credit, unless you specifically request it.</li>
-                    <li>If the duplicate charge also generated a second enrollment, we will close the duplicate enrollment.</li>
+
+                  <h4 className="text-white font-semibold">
+                    If money is debited but the payment shows failed:
+                  </h4>
+
+                  <ol>
+                    <li>
+                      Check your bank statement and payment confirmation.
+                    </li>
+
+                    <li>
+                      Do not repeatedly attempt the same payment until the
+                      status is clear.
+                    </li>
+
+                    <li>
+                      Wait for the payment provider or bank to complete its
+                      status update or automatic reversal.
+                    </li>
+
+                    <li>
+                      If the amount remains debited and the payment has not
+                      been confirmed, contact us with your transaction details.
+                    </li>
+
+                    <li>
+                      We will verify the transaction against our payment
+                      records and, where applicable, with the payment provider.
+                    </li>
                   </ol>
-                  <p className="text-gray-400 text-sm">
-                    Duplicate-payment refunds are not subject to the cooling-off period in Section 2
-                    because no additional course access was intended or purchased. They are, however,
-                    subject to the same processing timelines in Section 7.
+
+                  <p>
+                    If we confirm that the payment was received but the service
+                    could not be provided because of a technical issue on our
+                    side, we may either complete the service or initiate an
+                    applicable refund.
                   </p>
-                </div>
+
+                  <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
+                    <p className="text-yellow-400 text-sm font-semibold mb-1">
+                      Please contact us before raising a chargeback
+                    </p>
+
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      If there is a payment issue, please contact us first so
+                      that we can investigate the transaction and attempt to
+                      resolve it directly.
+                    </p>
+                  </div>
+                </ContentBox>
               </section>
 
               {/* 6 */}
+              <section id="duplicate-payment" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Copy}
+                  title="6. Duplicate Payment"
+                />
+
+                <ContentBox>
+                  <p>
+                    If you accidentally make more than one successful payment
+                    for the same service or invoice, please contact us as soon
+                    as possible.
+                  </p>
+
+                  <ol>
+                    <li>
+                      Do not make additional payment attempts.
+                    </li>
+
+                    <li>
+                      Check your payment confirmation or bank statement.
+                    </li>
+
+                    <li>
+                      Send us both transaction references.
+                    </li>
+
+                    <li>
+                      We will verify whether the transactions are actually
+                      duplicate payments.
+                    </li>
+
+                    <li>
+                      Once a duplicate payment is confirmed, the additional
+                      eligible amount may be refunded to the original payment
+                      method.
+                    </li>
+                  </ol>
+
+                  <p>
+                    A duplicate payment does not automatically mean that two
+                    separate services will be provided.
+                  </p>
+                </ContentBox>
+              </section>
+
+              {/* 7 */}
               <section id="process" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <RefreshCw className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">6. Refund Initiation Process</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
-                  <p>To initiate a refund, cancellation, or payment-investigation request:</p>
+                <SectionHeader
+                  icon={RefreshCw}
+                  title="7. Refund Initiation Process"
+                />
+
+                <ContentBox>
+                  <p>
+                    To request a refund or cancellation, follow these steps:
+                  </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
                     {[
-                      { n: 1, t: 'Submit Request', d: 'Email our refund team or use the support contact channels in Section 8. Include all required details from Section 9.' },
-                      { n: 2, t: 'Acknowledgement', d: 'You will receive an automated or manual acknowledgement from our team within [24-48] business hours confirming receipt of your request.' },
-                      { n: 3, t: 'Review & Verification', d: 'Our team reviews eligibility and verifies transaction, course progress, and your account status against the criteria above.' },
-                      { n: 4, t: 'Decision', d: 'You will be notified of approval, partial approval, or denial with clear reasons. If approved, refund is initiated to the original payment method.' },
-                      { n: 5, t: 'Settlement', d: 'Refund reaches your account through your bank / card issuer, typically within the timeline in Section 7.' },
+                      {
+                        n: 1,
+                        t: 'Submit Request',
+                        d: 'Contact us through email, phone, or the official contact page.',
+                      },
+                      {
+                        n: 2,
+                        t: 'Acknowledgement',
+                        d: 'We review the request and confirm receipt of the relevant information.',
+                      },
+                      {
+                        n: 3,
+                        t: 'Verification',
+                        d: 'We verify the payment, project status, work completed, and applicable terms.',
+                      },
+                      {
+                        n: 4,
+                        t: 'Decision',
+                        d: 'We communicate whether the refund is approved, partially approved, or declined.',
+                      },
+                      {
+                        n: 5,
+                        t: 'Settlement',
+                        d: 'If approved, the refund is initiated to the applicable original payment method.',
+                      },
                     ].map((step) => (
-                      <div key={step.n} className="bg-black/40 rounded-xl p-4 border border-red-600/10 relative">
+                      <div
+                        key={step.n}
+                        className="bg-black/40 rounded-xl p-4 border border-red-600/10"
+                      >
                         <div className="w-8 h-8 rounded-full bg-red-600/20 border border-red-600/30 flex items-center justify-center font-display text-red-500 text-sm mb-2">
                           {step.n}
                         </div>
-                        <h5 className="text-white font-semibold text-sm mb-1">{step.t}</h5>
-                        <p className="text-gray-400 text-xs leading-relaxed">{step.d}</p>
+
+                        <h5 className="text-white font-semibold text-sm mb-1">
+                          {step.t}
+                        </h5>
+
+                        <p className="text-gray-400 text-xs leading-relaxed">
+                          {step.d}
+                        </p>
                       </div>
                     ))}
                   </div>
 
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10 space-y-3">
-                    <h5 className="text-white font-semibold text-sm">Important notes about the process</h5>
-                    <ul className="list-disc pl-6 space-y-1.5 text-gray-400 text-sm">
-                      <li>All refund requests must be submitted directly by the enrolled student / account holder. We cannot process requests from a third party unless they are explicitly authorized in writing.</li>
-                      <li>Refunds are credited back <strong className="text-white">only to the original payment method</strong> used for purchase (same card, same bank account, same wallet). We cannot refund to a different person, card, or account, except in rare cases where the original method is no longer available and the Academy approves it in writing.</li>
-                      <li>Approved refunds are processed in the same currency as the original purchase. Any currency conversion difference on return is the responsibility of your bank or card issuer, and the Academy cannot control it.</li>
-                      <li>Appeals of a denial decision may be resubmitted with additional relevant information, but a second denial on the same grounds is final.</li>
+                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+                    <h5 className="text-white font-semibold text-sm mb-3">
+                      Important
+                    </h5>
+
+                    <ul>
+                      <li>
+                        Refund requests should be submitted by the person who
+                        made the payment or an authorized representative.
+                      </li>
+
+                      <li>
+                        We may request additional information to verify the
+                        transaction.
+                      </li>
+
+                      <li>
+                        Approved refunds are normally sent to the original
+                        payment method.
+                      </li>
+
+                      <li>
+                        Bank and payment-provider processing times are outside
+                        our direct control.
+                      </li>
                     </ul>
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
-              {/* 7 */}
+              {/* 8 */}
               <section id="timeline" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">7. Expected Refund Processing Time</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+                <SectionHeader
+                  icon={Clock}
+                  title="8. Expected Processing Timeline"
+                />
+
+                <ContentBox>
                   <p>
-                    The total time between submitting your request and receiving the refunded amount in
-                    your account depends on two parts — our internal review and your payment provider's
-                    settlement cycle. Approximate timelines are as follows:
+                    Refund processing generally involves two stages: our
+                    internal review and the processing time of the payment
+                    provider or bank.
                   </p>
+
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-red-600/20">
-                          <th className="text-left py-3 px-4 text-red-500 font-semibold whitespace-nowrap">Step</th>
-                          <th className="text-left py-3 px-4 text-red-500 font-semibold whitespace-nowrap">Typical Timeline</th>
-                          <th className="text-left py-3 px-4 text-red-500 font-semibold">Notes</th>
+                          <th className="text-left py-3 px-4 text-red-500 font-semibold">
+                            Step
+                          </th>
+
+                          <th className="text-left py-3 px-4 text-red-500 font-semibold">
+                            Typical Timeline
+                          </th>
+
+                          <th className="text-left py-3 px-4 text-red-500 font-semibold">
+                            Details
+                          </th>
                         </tr>
                       </thead>
+
                       <tbody className="text-gray-400">
                         <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white whitespace-nowrap">Initial acknowledgement</td>
-                          <td className="py-3 px-4 whitespace-nowrap">Within [24-48] business hours</td>
-                          <td className="py-3 px-4">Confirms request received and ticket created.</td>
+                          <td className="py-3 px-4 text-white">
+                            Request acknowledgement
+                          </td>
+
+                          <td className="py-3 px-4">
+                            Within 1-2 business days
+                          </td>
+
+                          <td className="py-3 px-4">
+                            Confirms that the request has been received.
+                          </td>
                         </tr>
+
                         <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white whitespace-nowrap">Review &amp; decision</td>
-                          <td className="py-3 px-4 whitespace-nowrap">[3-5] business days</td>
-                          <td className="py-3 px-4">May be longer if additional information or payment-provider investigation is needed.</td>
+                          <td className="py-3 px-4 text-white">
+                            Review & decision
+                          </td>
+
+                          <td className="py-3 px-4">
+                            {BUSINESS.reviewPeriod} business days
+                          </td>
+
+                          <td className="py-3 px-4">
+                            May take longer if additional information or
+                            transaction verification is required.
+                          </td>
                         </tr>
+
                         <tr className="border-b border-white/5">
-                          <td className="py-3 px-4 text-white whitespace-nowrap">Refund initiated (if approved)</td>
-                          <td className="py-3 px-4 whitespace-nowrap">[{BUSINESS.refundProcessingDays}] business days from approval</td>
-                          <td className="py-3 px-4">Refund instruction sent from our side to the original payment processor.</td>
+                          <td className="py-3 px-4 text-white">
+                            Refund initiated
+                          </td>
+
+                          <td className="py-3 px-4">
+                            {BUSINESS.refundProcessingPeriod} business days
+                          </td>
+
+                          <td className="py-3 px-4">
+                            Depends on approval and payment processing.
+                          </td>
                         </tr>
+
                         <tr>
-                          <td className="py-3 px-4 text-white whitespace-nowrap">Credit appears in your account</td>
-                          <td className="py-3 px-4 whitespace-nowrap">Additional [{BUSINESS.bankRefundDays}] business days</td>
-                          <td className="py-3 px-4">Controlled entirely by your card issuer, bank, or wallet provider. International cards may take slightly longer.</td>
+                          <td className="py-3 px-4 text-white">
+                            Amount credited
+                          </td>
+
+                          <td className="py-3 px-4">
+                            Additional {BUSINESS.bankProcessingPeriod} business
+                            days
+                          </td>
+
+                          <td className="py-3 px-4">
+                            Controlled by the bank, card issuer, UPI provider,
+                            wallet, or payment provider.
+                          </td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
+
                   <p className="text-gray-400 text-sm">
-                    The total end-to-end time is therefore typically between <strong className="text-white">
-                    [{BUSINESS.refundProcessingDays} + {BUSINESS.bankRefundDays}] business days</strong> for
-                    straightforward cases, and longer for cases requiring payment-provider investigation,
-                    international settlement, or missing documentation from the student. We will provide
-                    you with a refund reference number once the refund has been initiated on our side.
+                    The timelines above are estimates and are not a guarantee
+                    of a specific settlement date. Delays caused by banks,
+                    payment processors, weekends, public holidays, technical
+                    issues, or verification requirements may extend the actual
+                    timeline.
                   </p>
-                </div>
-              </section>
-
-              {/* 8 */}
-              <section id="contact-support" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">8. How to Contact Support for Refunds</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
-                  <p>To request a refund, report a duplicate charge, or ask about a failed-but-debited payment, contact our support team using any of the following channels:</p>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Mail className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Refund Email (preferred)</h5>
-                      <p className="text-gray-400 text-sm mb-2">Please use this for all refund requests</p>
-                      <p className="text-red-400 text-sm break-all font-mono">{BUSINESS.refundEmail}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Mail className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">General Support</h5>
-                      <p className="text-gray-400 text-sm mb-2">Other account/course questions</p>
-                      <p className="text-red-400 text-sm break-all font-mono">{BUSINESS.email}</p>
-                    </div>
-                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                      <Phone className="w-5 h-5 text-red-500 mb-3" />
-                      <h5 className="text-white font-semibold mb-1">Phone</h5>
-                      <p className="text-gray-400 text-sm mb-2">{BUSINESS.supportDays}</p>
-                      <p className="text-red-400 text-sm font-mono">{BUSINESS.phone}</p>
-                    </div>
-                  </div>
-
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <div className="flex items-start gap-3">
-                      <Clock className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                      <div>
-                        <h5 className="text-white font-semibold mb-1">Support Timings</h5>
-                        <p className="text-gray-400 text-sm">
-                          Our support team works on <strong className="text-white">{BUSINESS.supportDays}</strong>, between
-                          <strong className="text-white"> {BUSINESS.supportHours} {BUSINESS.supportTimezone}</strong>.
-                          Requests sent outside these hours will be processed on the next business day.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
-                    <div className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                      <div>
-                        <h5 className="text-white font-semibold mb-1">Registered Address</h5>
-                        <p className="text-gray-400 text-sm">
-                          <strong className="text-white">{BUSINESS.name}</strong><br />
-                          {BUSINESS.address}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                </ContentBox>
               </section>
 
               {/* 9 */}
-              <section id="required-details" className="scroll-mt-28">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
-                    <FileSearch className="w-5 h-5 text-red-500" />
-                  </div>
-                  <h2 className="font-display text-2xl md:text-3xl text-white">9. Required Transaction / Order Details</h2>
-                </div>
-                <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-4 text-gray-300 leading-relaxed">
+              <section id="referral" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Handshake}
+                  title="9. Referral Commission & Refund Adjustments"
+                />
+
+                <ContentBox>
                   <p>
-                    To process your refund or payment-investigation request quickly and without delays,
-                    you <strong className="text-white">must include all of the following details</strong>
-                    when you contact our refund/support team. Missing details will extend the processing
-                    time and may result in the request being closed if information is not provided within
-                    a reasonable period.
+                    If a client payment was generated through our referral
+                    program, the corresponding referral commission may be
+                    affected by a cancellation or refund.
+                  </p>
+
+                  <ul>
+                    <li>
+                      A referral commission is normally payable only after the
+                      referred client's qualifying payment has been verified.
+                    </li>
+
+                    <li>
+                      If the client's payment is cancelled or refunded before
+                      the commission is finalized, the commission may not
+                      become payable.
+                    </li>
+
+                    <li>
+                      If a commission has already been paid and the underlying
+                      client payment is subsequently refunded, the commission
+                      may be adjusted or recovered according to the applicable
+                      referral terms.
+                    </li>
+
+                    <li>
+                      Fraudulent, duplicate, reversed, or disputed transactions
+                      may result in cancellation of the associated referral
+                      commission.
+                    </li>
+                  </ul>
+
+                  <p>
+                    Referral partners should review the{' '}
+                    <Link
+                      to="/terms-and-conditions"
+                      className="text-red-400 hover:text-red-300 underline"
+                    >
+                      Terms & Conditions
+                    </Link>{' '}
+                    for the complete referral program rules.
+                  </p>
+                </ContentBox>
+              </section>
+
+              {/* 10 */}
+              <section id="contact-support" className="scroll-mt-28">
+                <SectionHeader
+                  icon={Mail}
+                  title="10. How to Contact Us for Refunds"
+                />
+
+                <ContentBox>
+                  <p>
+                    To request a refund, report a duplicate payment, or ask
+                    about a failed payment, contact us using the official
+                    details below.
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                    {/* Email */}
+                    <a
+                      href={`mailto:${BUSINESS.email}`}
+                      className="bg-black/40 rounded-xl p-5 border border-red-600/10 hover:border-red-500/40 transition-colors"
+                    >
+                      <Mail className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Email
+                      </h5>
+
+                      <p className="text-gray-400 text-sm break-all">
+                        {BUSINESS.email}
+                      </p>
+                    </a>
+
+                    {/* Phone */}
+                    <a
+                      href={`tel:${BUSINESS.phone}`}
+                      className="bg-black/40 rounded-xl p-5 border border-red-600/10 hover:border-red-500/40 transition-colors"
+                    >
+                      <Phone className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Phone
+                      </h5>
+
+                      <p className="text-gray-400 text-sm">
+                        {BUSINESS.phone}
+                      </p>
+                    </a>
+
+                    {/* Address */}
+                    <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
+                      <MapPin className="w-5 h-5 text-red-500 mb-3" />
+
+                      <h5 className="text-white font-semibold mb-1">
+                        Address
+                      </h5>
+
+                      <p className="text-gray-400 text-sm leading-relaxed">
+                        {BUSINESS.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 bg-black/40 rounded-xl p-5 border border-red-600/10">
+                    <div className="flex items-start gap-3">
+                      <Clock className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+
+                      <div>
+                        <h5 className="text-white font-semibold mb-1">
+                          Support Timings
+                        </h5>
+
+                        <p className="text-gray-400 text-sm">
+                          {BUSINESS.supportDays},{' '}
+                          {BUSINESS.supportHours}{' '}
+                          {BUSINESS.supportTimezone}.
+                        </p>
+
+                        <p className="text-gray-500 text-xs mt-2">
+                          Requests received outside these hours may be
+                          processed on the next working day.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </ContentBox>
+              </section>
+
+              {/* 11 */}
+              <section id="required-details" className="scroll-mt-28">
+                <SectionHeader
+                  icon={FileSearch}
+                  title="11. Required Transaction Details"
+                />
+
+                <ContentBox>
+                  <p>
+                    To help us investigate a refund or payment issue quickly,
+                    please provide as much of the following information as
+                    applicable:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    {/* Customer */}
                     <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
                       <h5 className="text-white font-semibold mb-3 flex items-center gap-2">
                         <Hash className="w-4 h-4 text-red-500" />
-                        Student &amp; Account Details
+                        Customer Details
                       </h5>
-                      <ul className="space-y-2 text-sm">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Full name on the account</span>
+
+                      <ul>
+                        <li>
+                          Full name.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Email address used to register / enroll</span>
+
+                        <li>
+                          Email address used for the purchase.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Account / User ID (if shown in your profile)</span>
+
+                        <li>
+                          Phone number, if applicable.
                         </li>
                       </ul>
                     </div>
 
+                    {/* Project */}
                     <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
                       <h5 className="text-white font-semibold mb-3 flex items-center gap-2">
                         <Receipt className="w-4 h-4 text-red-500" />
-                        Order &amp; Course Details
+                        Project Details
                       </h5>
-                      <ul className="space-y-2 text-sm">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Exact course name and batch (if applicable)</span>
+
+                      <ul>
+                        <li>
+                          Project or service name.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Order ID (from your order history / confirmation email)</span>
+
+                        <li>
+                          Invoice or quotation number, if available.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Date of enrollment / date of purchase</span>
+
+                        <li>
+                          Project start date, if applicable.
+                        </li>
+
+                        <li>
+                          Description of the issue.
                         </li>
                       </ul>
                     </div>
 
+                    {/* Payment */}
                     <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
                       <h5 className="text-white font-semibold mb-3 flex items-center gap-2">
                         <CreditCard className="w-4 h-4 text-red-500" />
                         Payment Details
                       </h5>
-                      <ul className="space-y-2 text-sm">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Transaction ID / Payment Reference (critical — shown on your payment confirmation, receipt, or bank statement)</span>
+
+                      <ul>
+                        <li>
+                          Transaction ID / payment reference.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Amount paid and currency</span>
+
+                        <li>
+                          Amount paid.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Payment method used (card brand ending in last 4 digits, UPI ID, wallet name, etc.)</span>
+
+                        <li>
+                          Date of payment.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Date and approximate time of the charge</span>
+
+                        <li>
+                          Payment method.
                         </li>
                       </ul>
                     </div>
 
+                    {/* Evidence */}
                     <div className="bg-black/40 rounded-xl p-5 border border-red-600/10">
                       <h5 className="text-white font-semibold mb-3 flex items-center gap-2">
                         <ArrowLeftRight className="w-4 h-4 text-red-500" />
-                        Request &amp; Evidence
+                        Supporting Information
                       </h5>
-                      <ul className="space-y-2 text-sm">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Type of request: Course refund / Failed-but-debited / Duplicate charge / Other</span>
+
+                      <ul>
+                        <li>
+                          Payment confirmation or receipt.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Clear reason for the request (1-3 sentences)</span>
+
+                        <li>
+                          Relevant bank/payment statement screenshot.
                         </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="w-3.5 h-3.5 text-green-500 shrink-0 mt-1" />
-                          <span className="text-gray-400">Screenshot or PDF of the payment confirmation, bank / card statement showing the charge (partial screenshots are okay — do NOT share full card number, CVV, or OTP)</span>
+
+                        <li>
+                          Clear reason for the refund request.
                         </li>
                       </ul>
                     </div>
@@ -616,40 +1064,47 @@ export default function RefundCancellation() {
 
                   <div className="bg-yellow-900/10 border border-yellow-700/30 rounded-xl p-5">
                     <p className="text-yellow-400 text-sm font-semibold mb-1 flex items-center gap-2">
-                      <Shield className="w-4 h-4" /> Security note when sending payment evidence
+                      <Shield className="w-4 h-4" />
+                      Payment Security
                     </p>
+
                     <p className="text-gray-300 text-sm leading-relaxed">
-                      When sharing bank or card screenshots for verification, always mask or redact
-                      sensitive information such as the full card number (leave only the last 4 digits
-                      visible), CVV, expiry date, OTP, internet banking password, and any balances or
-                      unrelated transactions. We will never ask you for full card numbers, CVV, OTP, or
-                      login passwords by email, chat, or phone.
+                      Never send your full card number, CVV, PIN, OTP,
+                      internet banking password, UPI PIN, or account password
+                      to us by email, phone, or chat. If you provide a payment
+                      screenshot, mask sensitive information and leave only
+                      necessary transaction details visible.
                     </p>
                   </div>
-                </div>
+                </ContentBox>
               </section>
 
-              {/* Footer CTA */}
+              {/* Final CTA */}
               <div className="card-gradient rounded-2xl p-6 md:p-8 text-center">
                 <p className="text-gray-400 text-sm mb-4">
-                  Still unsure whether your situation qualifies? Send us the details above and our team
-                  will guide you. You can also review our other legal pages.
+                  Have a question about a payment, cancellation, or refund?
+                  Contact us with your transaction details and we will review
+                  the matter.
                 </p>
+
                 <div className="flex flex-wrap justify-center gap-3">
-                  <Link
-                    to={`mailto:${BUSINESS.refundEmail}`}
+
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
                     className="btn-primary px-6 py-3 rounded-lg inline-flex items-center gap-2"
                   >
                     <Mail className="w-4 h-4" />
-                    Email Refund Team
-                  </Link>
+                    Contact Us
+                  </a>
+
                   <Link
                     to="/terms-and-conditions"
                     className="px-6 py-3 rounded-lg inline-flex items-center gap-2 border border-red-600/30 text-white hover:bg-red-600/10 hover:border-red-500/50 transition-all"
                   >
-                    Terms &amp; Conditions
+                    Terms & Conditions
                     <ChevronRight className="w-4 h-4" />
                   </Link>
+
                   <Link
                     to="/privacy-policy"
                     className="px-6 py-3 rounded-lg inline-flex items-center gap-2 border border-red-600/30 text-white hover:bg-red-600/10 hover:border-red-500/50 transition-all"
@@ -659,6 +1114,42 @@ export default function RefundCancellation() {
                   </Link>
                 </div>
               </div>
+
+              {/* Footer Legal Links */}
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 pt-6 border-t border-white/10">
+                <Link
+                  to="/privacy-policy"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+
+                <Link
+                  to="/terms-and-conditions"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Terms & Conditions
+                </Link>
+
+                <Link
+                  to="/contact"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Contact Us
+                </Link>
+
+                <Link
+                  to="/"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  Home
+                </Link>
+              </div>
+
+              <div className="text-center text-sm text-gray-600 pt-2">
+                © {new Date().getFullYear()} {BUSINESS.name}. All rights
+                reserved.
+              </div>
             </div>
           </div>
         </div>
@@ -667,11 +1158,38 @@ export default function RefundCancellation() {
   );
 }
 
-function BookIcon() {
+/* -------------------------------------------------------------------------- */
+/* Reusable Components                                                        */
+/* -------------------------------------------------------------------------- */
+
+function SectionHeader({
+  icon: Icon,
+  title,
+}: {
+  icon: React.ElementType;
+  title: string;
+}) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-red-500">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
+    <div className="flex items-center gap-3 mb-5">
+      <div className="w-10 h-10 rounded-lg bg-red-600/10 border border-red-600/20 flex items-center justify-center">
+        <Icon className="w-5 h-5 text-red-500" />
+      </div>
+
+      <h2 className="font-display text-2xl md:text-3xl text-white">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function ContentBox({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="card-gradient rounded-2xl p-6 md:p-8 space-y-5 text-gray-300 leading-relaxed">
+      {children}
+    </div>
   );
 }

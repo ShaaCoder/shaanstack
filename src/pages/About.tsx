@@ -13,13 +13,13 @@ import {
   CheckCircle2,
   BriefcaseBusiness,
 } from 'lucide-react';
-
+import shantanuimg from '../../public/shantanubhoraimg.jpg'
 export default function About() {
   const values = [
     {
       icon: Code,
       title: 'Clean & Scalable Code',
-      desc: 'I build clean, maintainable and scalable web applications designed to grow with your business.',
+      desc: 'I build clean, maintainable and scalable webapplications designed to grow with your business.',
     },
     {
       icon: Brain,
@@ -34,13 +34,13 @@ export default function About() {
     {
       icon: Lightbulb,
       title: 'Smart Innovation',
-      desc: 'I use modern web technologies, automation and AI to create practical digital solutions.',
+      desc: 'I use modern webtechnologies, automation and AI to create practical digital solutions.',
     },
   ];
 
   const services = [
     'Custom Website Development',
-    'Full-Stack Web Applications',
+    'Full-Stack webApplications',
     'Business Management Systems',
     'E-commerce Development',
     'Admin Dashboards & ERP Systems',
@@ -115,7 +115,7 @@ export default function About() {
                 </strong>
 
                 , a developer, coder and business problem solver focused on
-                building modern websites, web applications and custom software
+                building modern websites, webapplications and custom software
                 solutions that help businesses work smarter and grow online.
 
               </p>
@@ -124,7 +124,7 @@ export default function About() {
               <div className="flex flex-wrap gap-2 mb-8">
 
                 {[
-                  'Web Developer',
+                  'webDeveloper',
                   'Full-Stack Developer',
                   'Problem Solver',
                   'Business Solutions',
@@ -176,8 +176,8 @@ export default function About() {
                 <div className="relative h-[480px] sm:h-[540px] md:h-[580px] w-full rounded-[2rem] overflow-hidden border border-red-600/30 bg-gradient-to-b from-red-600/10 via-black to-black shadow-[0_0_60px_rgba(220,38,38,0.12)]">
 
                   <img
-                    src="/shantanubhoraimg.jpg"
-                    alt="Shantanu Bhora - Web Developer, Full Stack Developer and Business Problem Solver"
+                    src={shantanuimg}
+                    alt="Shantanu Bhora - webDeveloper, Full Stack Developer and Business Problem Solver"
                     className="w-full h-full object-cover object-top"
                   />
 
@@ -259,7 +259,7 @@ export default function About() {
                 <strong className="text-white">
                   Shantanu Bhora
                 </strong>
-                , a developer passionate about technology, web development and
+                , a developer passionate about technology, webdevelopment and
                 solving real-world business problems through software.
               </p>
 
@@ -316,7 +316,7 @@ export default function About() {
 
               <p className="text-gray-400 leading-relaxed">
                 My mission is to help businesses use technology effectively by
-                building reliable websites, web applications and software
+                building reliable websites, webapplications and software
                 solutions that solve real problems and support long-term
                 growth.
               </p>
@@ -503,7 +503,7 @@ export default function About() {
                 </h2>
 
                 <p className="text-gray-400 leading-relaxed mb-5">
-                  I am a web developer and coder who enjoys building products
+                  I am a webdeveloper and coder who enjoys building products
                   from the ground up. I work across frontend and backend
                   development to create complete digital experiences.
                 </p>
@@ -529,7 +529,7 @@ export default function About() {
                   </h3>
 
                   <p className="text-gray-500 text-sm leading-relaxed">
-                    Modern websites & web applications
+                    Modern websites & webapplications
                   </p>
 
                 </div>
