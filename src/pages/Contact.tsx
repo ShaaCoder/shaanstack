@@ -1,5 +1,8 @@
-import { useState, useEffect } from 'react';
+
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
+
 import {
   Mail,
   Phone,
@@ -10,6 +13,7 @@ import {
   Gift,
   Clock,
 } from 'lucide-react';
+
 import { supabase } from '@/lib/supabase';
 import { getReferralCookie } from '@/lib/referral';
 
@@ -25,174 +29,115 @@ const serviceOptions = [
   'Other',
 ];
 
-const serviceValues: Record<string, string> = {
-  'Website Development': 'webDevelopment',
-  'Web Application Development': 'webApplication',
-  'Custom Software Development': 'Custom Development',
-  'AI Tools & Solutions': 'AI Tools',
-  'E-Commerce Development': 'E-Commerce',
-  'SEO & Analytics': 'SEO & Analytics',
-  'Cloud & DevOps': 'Cloud & DevOps',
-  'Website Maintenance & Support': 'Maintenance & Support',
-  Other: 'Other',
+const initialForm = {
+  name: '',
+  email: '',
+  phone: '',
+  company: '',
+  service_type: 'Website Development',
+  message: '',
 };
+
+type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
 
-  const refCode = searchParams.get('ref') ?? getReferralCookie() ?? '';
+  const refCode =
+    searchParams.get('ref') || getReferralCookie() || '';
 
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    service_type: 'webDevelopment',
-    message: '',
-  });
+  const [form, setForm] = useState(initialForm);
 
-  const [status, setStatus] = useState<
-    'idle' | 'submitting' | 'success' | 'error'
-  >('idle');
+  const [status, setStatus] = useState<FormStatus>('idle');
 
   const [errorMsg, setErrorMsg] = useState('');
-  const [referralPartnerName, setReferralPartnerName] = useState('');
 
-  useEffect(() => {
-    if (!refCode) return;
+  // Update form fields
+  const updateField = (
+    field: keyof typeof initialForm,
+    value: string
+  ) => {
+    setForm((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
 
-    (async () => {
-      const { data } = await supabase
-        .from('referral_partners')
-        .select('name')
-        .eq('referral_code', refCode)
-        .maybeSingle();
+    if (status === 'error') {
+      setStatus('idle');
+      setErrorMsg('');
+    }
+  };
 
-      if (data) {
-        setReferralPartnerName(data.name);
-      }
-    })();
-  }, [refCode]);
+  // Submit contact enquiry
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    if (status === 'submitting') return;
 
-  if (status === 'submitting') return;
-
-  setStatus('submitting');
-  setErrorMsg('');
-
-  try {
-    const { data, error } = await supabase.rpc(
-      'submit_contact_enquiry',
-      {
-        p_name: form.name.trim(),
-        p_email: form.email.trim(),
-        p_phone: form.phone.trim() || null,
-        p_company: form.company.trim() || null,
-        p_service_type: form.service_type,
-        p_message: form.message.trim() || null,
-        p_referral_code: refCode || null,
-      }
-    );
-
-    if (error) {
-      console.error('Contact submission error:', error);
-      throw error;
+    // Basic validation
+    if (!form.name.trim()) {
+      setStatus('error');
+      setErrorMsg('Please enter your full name.');
+      return;
     }
 
-    if (!data) {
-      throw new Error('Enquiry could not be saved.');
+    if (!form.email.trim()) {
+      setStatus('error');
+      setErrorMsg('Please enter your email address.');
+      return;
     }
 
-    // Success
-    setStatus('success');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
 
-    setForm({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      service_type: 'webDevelopment',
-      message: '',
-    });
+    setStatus('submitting');
+    setErrorMsg('');
 
-  } catch (error) {
-    console.error('Contact form failed:', error);
-
-    setStatus('error');
-
-    setErrorMsg(
-      'Unable to submit your enquiry right now. Please try again or contact us directly.'
-    );
-  }
-};
-
-    /*
-     * Referral attribution
-     */
-    if (refCode) {
-      const { data: partner } = await supabase
-        .from('referral_partners')
-        .select('id')
-        .eq('referral_code', refCode)
-        .maybeSingle();
-
-      if (partner) {
-        const { data: clickData } = await supabase
-          .from('referral_clicks')
-          .select('id')
-          .eq('partner_id', partner.id)
-          .eq('converted', false)
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        const clickId = clickData?.id ?? null;
-
-        await supabase.from('referrals').insert({
-          partner_id: partner.id,
-          lead_id: leadData[0].id,
-          click_id: clickId,
-          referred_name: form.name,
-          referred_email: form.email,
-          service_type: form.service_type,
-          status: 'lead',
-        });
-
-        if (clickId) {
-          await supabase
-            .from('referral_clicks')
-            .update({ converted: true })
-            .eq('id', clickId);
+    try {
+      const { data, error } = await supabase.rpc(
+        'submit_contact_enquiry',
+        {
+          p_name: form.name.trim(),
+          p_email: form.email.trim().toLowerCase(),
+          p_phone: form.phone.trim() || null,
+          p_company: form.company.trim() || null,
+          p_service_type: form.service_type,
+          p_message: form.message.trim() || null,
+          p_referral_code: refCode || null,
         }
+      );
 
-        await supabase.from('referral_notifications').insert({
-          partner_id: partner.id,
-          type: 'new_referral',
-          title: 'New Referral!',
-          message: `${form.name} just submitted a project enquiry through your referral link.`,
-        });
+      if (error) {
+        console.error('Supabase contact submission error:', error);
+        throw error;
       }
+
+      if (!data) {
+        throw new Error('Enquiry was not saved.');
+      }
+
+      // Successfully submitted
+      setStatus('success');
+      setForm(initialForm);
+
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+
+      setStatus('error');
+
+      setErrorMsg(
+        'Unable to submit your enquiry right now. Please try again or contact us directly.'
+      );
     }
-
-    setStatus('success');
-
-    setForm({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      service_type: 'webDevelopment',
-      message: '',
-    });
   };
 
   return (
     <div className="min-h-screen bg-black pt-24">
 
-      {/* Hero */}
+      {/* HERO SECTION */}
       <section className="py-20 spider-web-bg">
         <div className="max-w-4xl mx-auto px-6 text-center">
 
@@ -213,12 +158,12 @@ const handleSubmit = async (e: React.FormEvent) => {
             we'll get back to you to discuss your project.
           </p>
 
-          {referralPartnerName && (
+          {refCode && (
             <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600/10 border border-red-600/30">
               <Gift className="w-4 h-4 text-red-500" />
 
               <span className="text-sm text-red-400">
-                Referred by {referralPartnerName}
+                Referral link applied successfully
               </span>
             </div>
           )}
@@ -226,16 +171,16 @@ const handleSubmit = async (e: React.FormEvent) => {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* CONTACT SECTION */}
       <section className="py-20 bg-black">
         <div className="max-w-6xl mx-auto px-6">
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-            {/* Contact Information */}
+            {/* LEFT CONTACT INFORMATION */}
             <div className="space-y-6">
 
-              {/* Email */}
+              {/* EMAIL */}
               <div className="card-gradient rounded-2xl p-6">
 
                 <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center mb-4">
@@ -255,7 +200,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
               </div>
 
-              {/* Phone */}
+              {/* PHONE */}
               <div className="card-gradient rounded-2xl p-6">
 
                 <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center mb-4">
@@ -279,7 +224,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
               </div>
 
-              {/* Address */}
+              {/* ADDRESS */}
               <div className="card-gradient rounded-2xl p-6">
 
                 <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center mb-4">
@@ -304,7 +249,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
               </div>
 
-              {/* Business Hours */}
+              {/* BUSINESS HOURS */}
               <div className="card-gradient rounded-2xl p-6">
 
                 <div className="w-12 h-12 rounded-xl bg-red-600/10 border border-red-600/20 flex items-center justify-center mb-4">
@@ -327,12 +272,14 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             </div>
 
-            {/* Contact Form */}
+            {/* RIGHT CONTACT FORM */}
             <div className="lg:col-span-2">
 
               <div className="card-gradient rounded-2xl p-8">
 
                 {status === 'success' ? (
+
+                  /* SUCCESS SCREEN */
                   <div className="flex flex-col items-center justify-center py-20 text-center">
 
                     <div className="w-20 h-20 rounded-full bg-green-600/20 border border-green-600/40 flex items-center justify-center mb-6">
@@ -350,21 +297,27 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </p>
 
                     <button
-                      onClick={() => setStatus('idle')}
+                      type="button"
+                      onClick={() => {
+                        setStatus('idle');
+                        setErrorMsg('');
+                      }}
                       className="btn-outline px-6 py-3 rounded-lg"
                     >
                       Send Another Enquiry
                     </button>
 
                   </div>
+
                 ) : (
 
+                  /* CONTACT FORM */
                   <form
                     onSubmit={handleSubmit}
                     className="space-y-5"
                   >
 
-                    {/* Name + Email */}
+                    {/* NAME AND EMAIL */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                       <div>
@@ -375,12 +328,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                         <input
                           type="text"
                           required
+                          maxLength={100}
+                          autoComplete="name"
                           value={form.name}
                           onChange={(e) =>
-                            setForm({
-                              ...form,
-                              name: e.target.value,
-                            })
+                            updateField('name', e.target.value)
                           }
                           className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
                           placeholder="Your full name"
@@ -395,12 +347,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                         <input
                           type="email"
                           required
+                          maxLength={254}
+                          autoComplete="email"
                           value={form.email}
                           onChange={(e) =>
-                            setForm({
-                              ...form,
-                              email: e.target.value,
-                            })
+                            updateField('email', e.target.value)
                           }
                           className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
                           placeholder="you@example.com"
@@ -409,7 +360,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                     </div>
 
-                    {/* Phone + Company */}
+                    {/* PHONE AND COMPANY */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                       <div>
@@ -419,12 +370,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                         <input
                           type="tel"
+                          maxLength={20}
+                          autoComplete="tel"
                           value={form.phone}
                           onChange={(e) =>
-                            setForm({
-                              ...form,
-                              phone: e.target.value,
-                            })
+                            updateField('phone', e.target.value)
                           }
                           className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
                           placeholder="+91 XXXXX XXXXX"
@@ -438,12 +388,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                         <input
                           type="text"
+                          maxLength={150}
+                          autoComplete="organization"
                           value={form.company}
                           onChange={(e) =>
-                            setForm({
-                              ...form,
-                              company: e.target.value,
-                            })
+                            updateField('company', e.target.value)
                           }
                           className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
                           placeholder="Business or company name"
@@ -452,7 +401,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                     </div>
 
-                    {/* Service */}
+                    {/* SERVICE REQUIRED */}
                     <div>
 
                       <label className="block text-sm text-gray-400 mb-2">
@@ -463,17 +412,14 @@ const handleSubmit = async (e: React.FormEvent) => {
                         required
                         value={form.service_type}
                         onChange={(e) =>
-                          setForm({
-                            ...form,
-                            service_type: e.target.value,
-                          })
+                          updateField('service_type', e.target.value)
                         }
                         className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors"
                       >
                         {serviceOptions.map((service) => (
                           <option
                             key={service}
-                            value={serviceValues[service]}
+                            value={service}
                           >
                             {service}
                           </option>
@@ -482,7 +428,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                     </div>
 
-                    {/* Message */}
+                    {/* PROJECT DETAILS */}
                     <div>
 
                       <label className="block text-sm text-gray-400 mb-2">
@@ -491,46 +437,63 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                       <textarea
                         rows={6}
+                        maxLength={5000}
                         value={form.message}
                         onChange={(e) =>
-                          setForm({
-                            ...form,
-                            message: e.target.value,
-                          })
+                          updateField('message', e.target.value)
                         }
                         className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 text-white focus:border-red-600 focus:outline-none transition-colors resize-none"
                         placeholder="Tell us about your project, requirements, expected features, budget or timeline..."
                       />
 
+                      <p className="text-xs text-gray-500 text-right mt-1">
+                        {form.message.length}/5000
+                      </p>
+
                     </div>
 
-                    {/* Error */}
+                    {/* ERROR MESSAGE */}
                     {status === 'error' && (
-                      <div className="flex items-center gap-2 text-red-500 text-sm bg-red-600/10 border border-red-600/20 rounded-lg px-4 py-3">
+
+                      <div
+                        role="alert"
+                        className="flex items-center gap-2 text-red-500 text-sm bg-red-600/10 border border-red-600/20 rounded-lg px-4 py-3"
+                      >
                         <AlertCircle className="w-4 h-4 shrink-0" />
+
                         {errorMsg}
                       </div>
+
                     )}
 
-                    {/* Submit */}
+                    {/* SUBMIT BUTTON */}
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="btn-primary w-full py-4 rounded-lg flex items-center justify-center gap-2 text-lg disabled:opacity-50"
+                      className="btn-primary w-full py-4 rounded-lg flex items-center justify-center gap-2 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
                     >
+
                       {status === 'submitting' ? (
+
                         <>
                           <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+
                           Submitting...
                         </>
+
                       ) : (
+
                         <>
                           Submit Project Enquiry
+
                           <Send className="w-5 h-5" />
                         </>
+
                       )}
+
                     </button>
 
+                    {/* PRIVACY TEXT */}
                     <p className="text-xs text-gray-500 text-center leading-relaxed">
                       By submitting this form, you agree that we may
                       contact you regarding your project enquiry.
@@ -539,6 +502,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     </p>
 
                   </form>
+
                 )}
 
               </div>
