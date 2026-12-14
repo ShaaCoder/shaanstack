@@ -74,31 +74,60 @@ export default function Contact() {
     })();
   }, [refCode]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    setStatus('submitting');
-    setErrorMsg('');
+  if (status === 'submitting') return;
 
-    const { data: leadData, error } = await supabase
-      .from('leads')
-      .insert({
-        name: form.name,
-        email: form.email,
-        phone: form.phone || null,
-        company: form.company || null,
-        service_type: form.service_type,
-        message: form.message || null,
-      })
-      .select();
+  setStatus('submitting');
+  setErrorMsg('');
 
-    if (error || !leadData || leadData.length === 0) {
-      setStatus('error');
-      setErrorMsg(
-        'Unable to submit your enquiry right now. Please try again or contact us directly.'
-      );
-      return;
+  try {
+    const { data, error } = await supabase.rpc(
+      'submit_contact_enquiry',
+      {
+        p_name: form.name.trim(),
+        p_email: form.email.trim(),
+        p_phone: form.phone.trim() || null,
+        p_company: form.company.trim() || null,
+        p_service_type: form.service_type,
+        p_message: form.message.trim() || null,
+        p_referral_code: refCode || null,
+      }
+    );
+
+    if (error) {
+      console.error('Contact submission error:', error);
+      throw error;
     }
+
+    if (!data) {
+      throw new Error('Enquiry could not be saved.');
+    }
+
+    // Success
+    setStatus('success');
+
+    setForm({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      service_type: 'webDevelopment',
+      message: '',
+    });
+
+  } catch (error) {
+    console.error('Contact form failed:', error);
+
+    setStatus('error');
+
+    setErrorMsg(
+      'Unable to submit your enquiry right now. Please try again or contact us directly.'
+    );
+  }
+};
 
     /*
      * Referral attribution
